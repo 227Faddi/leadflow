@@ -4,6 +4,7 @@ import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
+import { BadRequestError } from "../utils/errors.js";
 
 export default {
   refresh: (req: Request, res: Response) => {
@@ -48,7 +49,10 @@ export default {
             },
           },
           env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-          { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions['expiresIn'] }
+          {
+            expiresIn:
+              env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"],
+          }
         );
 
         res.json({ accessToken });
@@ -66,10 +70,9 @@ export default {
         !user ||
         !(await bcrypt.compare(password, user.dataValues.password))
       ) {
-        res.status(400).json({
-          message: "Invalid email or password. Please try again",
-        });
-        throw new Error("Invalid credentials");
+        throw new BadRequestError(
+          "Invalid email or password. Please try again"
+        );
       }
     }
 
@@ -80,14 +83,14 @@ export default {
         },
       },
       env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions['expiresIn'] }
+      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
     );
 
     const refreshToken = jwt.sign(
       { id: user.dataValues.id },
       env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions['expiresIn'],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
       }
     );
 
@@ -121,18 +124,14 @@ export default {
 
     // Check Values
     if (password != confirmPassword) {
-      res.status(400).json({
-        message: "Passwords do not match",
-      });
-      throw new Error("Passwords do not match");
+      throw new BadRequestError("Passwords do not match");
     }
 
     const userExists = await User.findOne({ where: { email: email } });
     if (userExists) {
-      res.status(400).json({
-        message: "User email already exists. Please log in instead",
-      });
-      throw new Error("User email already exists");
+      throw new BadRequestError(
+        "User email already exists. Please log in instead"
+      );
     }
 
     // Hash password
@@ -149,14 +148,14 @@ export default {
         },
       },
       env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions['expiresIn'] }
+      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
     );
 
     const refreshToken = jwt.sign(
       { id: user.dataValues.id },
       env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions['expiresIn'],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
       }
     );
 
@@ -197,7 +196,7 @@ export default {
       { id: req.user?.id },
       env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions['expiresIn'],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
       }
     );
 

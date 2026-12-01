@@ -4,6 +4,7 @@ import sequelize from "../config/database.js";
 import { env } from "../config/index.js";
 import Lead from "../models/Lead.js";
 import User from "../models/User.js";
+import { AppError, BadRequestError, NotFoundError } from "../utils/errors.js";
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 const CURRENT_MODEL = env.CURRENT_MODEL;
@@ -40,11 +41,9 @@ export default {
     });
 
     if (user?.id === env.GUEST_ID) {
-      res.status(400).json({
-        message:
-          "Sorry you can not delete this profile, create a new one instead",
-      });
-      throw new Error("Can not modify guest account");
+      throw new BadRequestError(
+        "Sorry you can not delete this profile, create a new one instead"
+      );
     }
     await Lead.destroy({
       where: {
@@ -59,8 +58,7 @@ export default {
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
 
     if (!lead) {
-      res.status(404).send({ message: "Lead not found" });
-      return;
+      throw new NotFoundError("Lead not found");
     }
     await lead.update({ status: req.body.status });
     res.status(200).send({ message: "Status updated successfully" });
@@ -70,8 +68,7 @@ export default {
     const id = req.params.id;
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
     if (!lead) {
-      res.status(404).send({ message: "Lead not found" });
-      return;
+      throw new NotFoundError("Lead not found");
     }
     res.status(200).send(lead);
   },
@@ -110,8 +107,7 @@ export default {
     const id = req.params.id;
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
     if (!lead) {
-      res.status(404).send({ message: "Lead not found" });
-      return;
+      throw new NotFoundError("Lead not found");
     }
     // Only these fields can be changed; fields that weren't sent keep their value
     await lead.update(req.body, {
@@ -130,8 +126,7 @@ export default {
       raw: true,
     });
     if (!lead) {
-      res.status(404).send({ message: "Lead not found" });
-      return;
+      throw new NotFoundError("Lead not found");
     }
 
     const prompt = `
@@ -157,20 +152,20 @@ export default {
       if (error instanceof ApiError) {
         console.error("Gemini API Error:", error.status, error.message);
         if (error.status === 429) {
-          res.status(429).send({
-            message: "AI service rate limit exceeded. Please try again later.",
-          });
-          return;
+          throw new AppError(
+            "AI service rate limit exceeded. Please try again later.",
+            429
+          );
         }
         if (error.status === 503) {
-          res.status(503).send({
-            message: "AI service is currently overloaded. Please try again later.",
-          });
-          return;
+          throw new AppError(
+            "AI service is currently overloaded. Please try again later.",
+            503
+          );
         }
       }
       console.error("Unexpected error generating message:", error);
-      res.status(500).send({ message: "Failed to generate message." });
+      throw new AppError("Failed to generate message.");
     }
   },
 
@@ -217,20 +212,20 @@ export default {
       if (error instanceof ApiError) {
         console.error("Gemini API Error:", error.status, error.message);
         if (error.status === 429) {
-          res.status(429).send({
-            message: "AI service rate limit exceeded. Please try again later.",
-          });
-          return;
+          throw new AppError(
+            "AI service rate limit exceeded. Please try again later.",
+            429
+          );
         }
         if (error.status === 503) {
-          res.status(503).send({
-            message: "AI service is currently overloaded. Please try again later.",
-          });
-          return;
+          throw new AppError(
+            "AI service is currently overloaded. Please try again later.",
+            503
+          );
         }
       }
       console.error("Unexpected error generating insights:", error);
-      res.status(500).send({ message: "Failed to generate insights." });
+      throw new AppError("Failed to generate insights.");
     }
   },
 };

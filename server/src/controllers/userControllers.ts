@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
+import { BadRequestError, NotFoundError } from "../utils/errors.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
@@ -11,8 +12,7 @@ export default {
       attributes: { exclude: ["password", "createdAt", "updatedAt"] },
     });
     if (!user) {
-      res.status(404).json({ message: "User not found" });
-      return;
+      throw new NotFoundError("User not found");
     }
     res.status(200).send(user);
   },
@@ -27,15 +27,11 @@ export default {
     });
 
     if (!user) {
-      res.status(404).json({ message: "User not found" });
-      return;
+      throw new NotFoundError("User not found");
     }
 
     if (user.id === env.GUEST_ID) {
-      res.status(400).json({
-        message: "Sorry you can not modify this profile",
-      });
-      throw new Error("Sorry you can not modify this profile");
+      throw new BadRequestError("Sorry you can not modify this profile");
     }
 
     if (profileImg) {
@@ -63,30 +59,20 @@ export default {
     });
 
     if (!user) {
-      res.status(404).json({ message: "User not found" });
-      return;
+      throw new NotFoundError("User not found");
     }
 
     if (user.id === env.GUEST_ID) {
-      res.status(400).json({
-        message: "Sorry you can not modify this profile",
-      });
-      throw new Error("Can not modify guest account");
+      throw new BadRequestError("Sorry you can not modify this profile");
     }
 
     if (newPassword != confirmPassword) {
-      res.status(400).json({
-        message: "Passwords do not match",
-      });
-      throw new Error("Passwords do not match");
+      throw new BadRequestError("Passwords do not match");
     }
 
     // Check current password
     if (!(await bcrypt.compare(currentPassword, user.dataValues.password))) {
-      res.status(400).json({
-        message: "Invalid password. Please try again",
-      });
-      throw new Error("Invalid password");
+      throw new BadRequestError("Invalid password. Please try again");
     }
 
     // Hash new password
@@ -104,16 +90,13 @@ export default {
     });
 
     if (!user) {
-      res.status(404).json({ message: "User not found" });
-      return;
+      throw new NotFoundError("User not found");
     }
 
     if (user.id === env.GUEST_ID) {
-      res.status(400).json({
-        message:
-          "Sorry you can not delete this profile, create a new one instead",
-      });
-      throw new Error("Can not modify guest account");
+      throw new BadRequestError(
+        "Sorry you can not delete this profile, create a new one instead"
+      );
     }
 
     user.destroy();
