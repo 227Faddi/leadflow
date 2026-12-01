@@ -63,7 +63,7 @@ export default {
       res.status(404).send({ message: "Lead not found" });
       return;
     }
-    lead.update(req.body);
+    await lead.update({ status: req.body.status });
     res.status(200).send({ message: "Status updated successfully" });
   }),
 
@@ -114,8 +114,11 @@ export default {
       res.status(404).send({ message: "Lead not found" });
       return;
     }
-    lead.update(req.body);
-    res.status(200).send({ message: "Status updated successfully" });
+    // Only these fields can be changed; fields that weren't sent keep their value
+    await lead.update(req.body, {
+      fields: ["name", "email", "industry", "phone", "location"],
+    });
+    res.status(200).send({ message: "Lead updated successfully" });
   }),
 
   getLeadMessage: asyncHandler(async (req: Request, res: Response) => {
