@@ -121,7 +121,7 @@ export default {
   getLeadMessage: asyncHandler(async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({
-      where: { id: id },
+      where: { id: id, userId: req.user },
       attributes: {
         exclude: ["id", "status", "userId", "createdAt", "updatedAt"],
       },
