@@ -1,6 +1,5 @@
 import { ApiError, GoogleGenAI } from "@google/genai";
 import { Request, Response } from "express";
-import asyncHandler from "express-async-handler";
 import sequelize from "../config/database.js";
 import { env } from "../config/index.js";
 import Lead from "../models/Lead.js";
@@ -10,21 +9,21 @@ const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 const CURRENT_MODEL = env.CURRENT_MODEL;
 
 export default {
-  getLeads: asyncHandler(async (req: Request, res: Response) => {
+  getLeads: async (req: Request, res: Response) => {
     const leads = await Lead.findAll({
       where: { userId: req.user },
       order: [[sequelize.literal("status"), "ASC"]],
     });
     res.status(200).send(leads);
-  }),
+  },
 
-  addLead: asyncHandler(async (req: Request, res: Response) => {
+  addLead: async (req: Request, res: Response) => {
     const newLead = req.body;
     await Lead.create({ ...newLead, userId: req.user });
     res.status(200).send({ message: "Lead added successfully" });
-  }),
+  },
 
-  deleteLead: asyncHandler(async (req: Request, res: Response) => {
+  deleteLead: async (req: Request, res: Response) => {
     const id = req.params.id;
     await Lead.destroy({
       where: {
@@ -33,9 +32,9 @@ export default {
       },
     });
     res.status(200).send({ message: "Lead deleted successfully" });
-  }),
+  },
 
-  deleteAllLeads: asyncHandler(async (req: Request, res: Response) => {
+  deleteAllLeads: async (req: Request, res: Response) => {
     const user = await User.findOne({
       where: { id: req.user },
     });
@@ -53,9 +52,9 @@ export default {
       },
     });
     res.status(200).send({ message: "Leads deleted successfully" });
-  }),
+  },
 
-  updateLeadStatus: asyncHandler(async (req: Request, res: Response) => {
+  updateLeadStatus: async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
 
@@ -65,9 +64,9 @@ export default {
     }
     await lead.update({ status: req.body.status });
     res.status(200).send({ message: "Status updated successfully" });
-  }),
+  },
 
-  getLead: asyncHandler(async (req: Request, res: Response) => {
+  getLead: async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
     if (!lead) {
@@ -75,9 +74,9 @@ export default {
       return;
     }
     res.status(200).send(lead);
-  }),
+  },
 
-  getIndustryCount: asyncHandler(async (req: Request, res: Response) => {
+  getIndustryCount: async (req: Request, res: Response) => {
     const data = await Lead.findAll({
       where: { userId: req.user },
       attributes: [
@@ -91,9 +90,9 @@ export default {
     });
 
     res.status(200).send(data);
-  }),
+  },
 
-  getStatusCount: asyncHandler(async (req: Request, res: Response) => {
+  getStatusCount: async (req: Request, res: Response) => {
     const data = await Lead.findAll({
       where: { userId: req.user },
       attributes: [
@@ -105,9 +104,9 @@ export default {
     });
 
     res.status(200).send(data);
-  }),
+  },
 
-  updateLead: asyncHandler(async (req: Request, res: Response) => {
+  updateLead: async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
     if (!lead) {
@@ -119,9 +118,9 @@ export default {
       fields: ["name", "email", "industry", "phone", "location"],
     });
     res.status(200).send({ message: "Lead updated successfully" });
-  }),
+  },
 
-  getLeadMessage: asyncHandler(async (req: Request, res: Response) => {
+  getLeadMessage: async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({
       where: { id: id, userId: req.user },
@@ -173,9 +172,9 @@ export default {
       console.error("Unexpected error generating message:", error);
       res.status(500).send({ message: "Failed to generate message." });
     }
-  }),
+  },
 
-  getInsights: asyncHandler(async (req: Request, res: Response) => {
+  getInsights: async (req: Request, res: Response) => {
     const statuses = await Lead.findAll({
       where: { userId: req.user },
       attributes: [
@@ -233,5 +232,5 @@ export default {
       console.error("Unexpected error generating insights:", error);
       res.status(500).send({ message: "Failed to generate insights." });
     }
-  }),
+  },
 };

@@ -1,13 +1,12 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
-import asyncHandler from "express-async-handler";
 import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
 
 export default {
-  refresh: asyncHandler((req: Request, res: Response) => {
+  refresh: (req: Request, res: Response) => {
     const cookies = req.cookies;
 
     if (!cookies?.jwt) {
@@ -55,9 +54,9 @@ export default {
         res.json({ accessToken });
       }
     );
-  }),
+  },
 
-  login: asyncHandler(async (req: Request, res: Response) => {
+  login: async (req: Request, res: Response) => {
     const { email, password } = req.body;
 
     const user = await User.findOne({ where: { email: email } });
@@ -102,9 +101,9 @@ export default {
     });
 
     res.json({ accessToken });
-  }),
+  },
 
-  signup: asyncHandler(async (req: Request, res: Response) => {
+  signup: async (req: Request, res: Response) => {
     const { username, email, password, confirmPassword } = req.body;
     const profileImg = req.file;
 
@@ -174,9 +173,9 @@ export default {
       accessToken,
       message: `Welcome, ${username}! Your account has been created.`,
     });
-  }),
+  },
 
-  logout: asyncHandler((req: Request, res: Response) => {
+  logout: (req: Request, res: Response) => {
     const cookies = req.cookies;
 
     if (!cookies?.jwt) {
@@ -191,9 +190,9 @@ export default {
     });
 
     res.status(200).json({ message: "Cookie cleared" });
-  }),
+  },
 
-  socialCallback: asyncHandler((req: Request, res: Response) => {
+  socialCallback: (req: Request, res: Response) => {
     const refreshToken = jwt.sign(
       { id: req.user?.id },
       env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
@@ -210,5 +209,5 @@ export default {
     });
 
     res.redirect(env.CLIENT_URL + "/dashboard");
-  }),
+  },
 };

@@ -1,12 +1,11 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
-import asyncHandler from "express-async-handler";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
 
 export default {
-  getUser: asyncHandler(async (req: Request, res: Response) => {
+  getUser: async (req: Request, res: Response) => {
     const user = await User.findOne({
       where: { id: req.user },
       attributes: { exclude: ["password", "createdAt", "updatedAt"] },
@@ -16,9 +15,9 @@ export default {
       return;
     }
     res.status(200).send(user);
-  }),
+  },
 
-  updateUser: asyncHandler(async (req: Request, res: Response) => {
+  updateUser: async (req: Request, res: Response) => {
     const userUpdates = req.body;
     const { username } = req.body;
     const profileImg = req.file;
@@ -54,9 +53,9 @@ export default {
     await user.update(userUpdates);
 
     res.status(200).send(user);
-  }),
+  },
 
-  updatePassword: asyncHandler(async (req: Request, res: Response) => {
+  updatePassword: async (req: Request, res: Response) => {
     const { currentPassword, newPassword, confirmPassword } = req.body;
 
     const user = await User.findOne({
@@ -97,9 +96,9 @@ export default {
     await user.update({ password: newHashedPassword });
 
     res.status(200).json({ message: "Password updated successfully" });
-  }),
+  },
 
-  deleteUser: asyncHandler(async (req: Request, res: Response) => {
+  deleteUser: async (req: Request, res: Response) => {
     const user = await User.findOne({
       where: { id: req.user },
     });
@@ -129,5 +128,5 @@ export default {
     });
 
     res.status(200).json({ message: "User deleted successfully" });
-  }),
+  },
 };
