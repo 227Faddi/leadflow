@@ -1,5 +1,5 @@
 {
-  "name": "leadflowServer",
+  "name": "@leadflow/server",
   "version": "1.0.0",
   "description": "leadflow api",
   "type": "module",
