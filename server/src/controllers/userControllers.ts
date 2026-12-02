@@ -3,12 +3,13 @@ import { Request, Response } from "express";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
+import { getUserId } from "../utils/getUserId.js";
 import { BadRequestError, NotFoundError } from "../utils/errors.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
     const user = await User.findOne({
-      where: { id: req.user },
+      where: { id: getUserId(req) },
       attributes: { exclude: ["password", "createdAt", "updatedAt"] },
     });
     if (!user) {
@@ -23,7 +24,7 @@ export default {
     const profileImg = req.file;
 
     const user = await User.findOne({
-      where: { id: req.user },
+      where: { id: getUserId(req) },
     });
 
     if (!user) {
@@ -55,7 +56,7 @@ export default {
     const { currentPassword, newPassword, confirmPassword } = req.body;
 
     const user = await User.findOne({
-      where: { id: req.user },
+      where: { id: getUserId(req) },
     });
 
     if (!user) {
@@ -86,7 +87,7 @@ export default {
 
   deleteUser: async (req: Request, res: Response) => {
     const user = await User.findOne({
-      where: { id: req.user },
+      where: { id: getUserId(req) },
     });
 
     if (!user) {

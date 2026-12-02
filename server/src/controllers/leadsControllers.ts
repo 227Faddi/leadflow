@@ -4,6 +4,7 @@ import sequelize from "../config/database.js";
 import { env } from "../config/index.js";
 import Lead from "../models/Lead.js";
 import User from "../models/User.js";
+import { getUserId } from "../utils/getUserId.js";
 import { AppError, BadRequestError, NotFoundError } from "../utils/errors.js";
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
@@ -12,7 +13,7 @@ const CURRENT_MODEL = env.CURRENT_MODEL;
 export default {
   getLeads: async (req: Request, res: Response) => {
     const leads = await Lead.findAll({
-      where: { userId: req.user },
+      where: { userId: getUserId(req) },
       order: [[sequelize.literal("status"), "ASC"]],
     });
     res.status(200).send(leads);
@@ -20,7 +21,7 @@ export default {
 
   addLead: async (req: Request, res: Response) => {
     const newLead = req.body;
-    await Lead.create({ ...newLead, userId: req.user });
+    await Lead.create({ ...newLead, userId: getUserId(req) });
     res.status(200).send({ message: "Lead added successfully" });
   },
 
@@ -29,7 +30,7 @@ export default {
     await Lead.destroy({
       where: {
         id: id,
-        userId: req.user,
+        userId: getUserId(req),
       },
     });
     res.status(200).send({ message: "Lead deleted successfully" });
@@ -37,7 +38,7 @@ export default {
 
   deleteAllLeads: async (req: Request, res: Response) => {
     const user = await User.findOne({
-      where: { id: req.user },
+      where: { id: getUserId(req) },
     });
 
     if (user?.id === env.GUEST_ID) {
@@ -47,7 +48,7 @@ export default {
     }
     await Lead.destroy({
       where: {
-        userId: req.user,
+        userId: getUserId(req),
       },
     });
     res.status(200).send({ message: "Leads deleted successfully" });
@@ -55,7 +56,7 @@ export default {
 
   updateLeadStatus: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
+    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
 
     if (!lead) {
       throw new NotFoundError("Lead not found");
@@ -66,7 +67,7 @@ export default {
 
   getLead: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
+    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
     if (!lead) {
       throw new NotFoundError("Lead not found");
     }
@@ -75,7 +76,7 @@ export default {
 
   getIndustryCount: async (req: Request, res: Response) => {
     const data = await Lead.findAll({
-      where: { userId: req.user },
+      where: { userId: getUserId(req) },
       attributes: [
         "industry",
         [sequelize.fn("COUNT", sequelize.col("industry")), "value"],
@@ -91,7 +92,7 @@ export default {
 
   getStatusCount: async (req: Request, res: Response) => {
     const data = await Lead.findAll({
-      where: { userId: req.user },
+      where: { userId: getUserId(req) },
       attributes: [
         "status",
         [sequelize.fn("COUNT", sequelize.col("status")), "value"],
@@ -105,7 +106,7 @@ export default {
 
   updateLead: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: req.user } });
+    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
     if (!lead) {
       throw new NotFoundError("Lead not found");
     }
@@ -119,7 +120,7 @@ export default {
   getLeadMessage: async (req: Request, res: Response) => {
     const id = req.params.id;
     const lead = await Lead.findOne({
-      where: { id: id, userId: req.user },
+      where: { id: id, userId: getUserId(req) },
       attributes: {
         exclude: ["id", "status", "userId", "createdAt", "updatedAt"],
       },
@@ -171,7 +172,7 @@ export default {
 
   getInsights: async (req: Request, res: Response) => {
     const statuses = await Lead.findAll({
-      where: { userId: req.user },
+      where: { userId: getUserId(req) },
       attributes: [
         "status",
         [sequelize.fn("COUNT", sequelize.col("status")), "value"],
@@ -181,7 +182,7 @@ export default {
     });
 
     const industries = await Lead.findAll({
-      where: { userId: req.user },
+      where: { userId: getUserId(req) },
       attributes: [
         "industry",
         [sequelize.fn("COUNT", sequelize.col("industry")), "value"],

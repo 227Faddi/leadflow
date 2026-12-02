@@ -34,8 +34,8 @@ const passportConfig = (passport: PassportStatic) => {
           if (userExists) {
             done(null, userExists);
           } else {
-            await User.create(user);
-            done(null, user);
+            const newUser = await User.create(user);
+            done(null, newUser);
           }
         } catch (err) {
           console.error(err);
@@ -80,8 +80,8 @@ const passportConfig = (passport: PassportStatic) => {
           if (userExists) {
             done(null, userExists);
           } else {
-            await User.create(user);
-            done(null, user);
+            const newUser = await User.create(user);
+            done(null, newUser);
           }
         } catch (err) {
           console.error(err);

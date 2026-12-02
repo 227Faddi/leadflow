@@ -22,10 +22,16 @@ export const errorHandler = (
     return;
   }
 
-  // Client errors raised by Express itself, e.g. malformed JSON body (400)
-  const status = (err as { status?: number }).status;
-  if (typeof status === "number" && status >= 400 && status < 500) {
-    res.status(status).json({ message: (err as Error).message });
+  // Client errors raised by Express itself, e.g. malformed JSON body (400).
+  // `expose: true` marks errors whose message is safe to show (same check as Express's default handler)
+  if (
+    err instanceof Error &&
+    "expose" in err &&
+    err.expose === true &&
+    "status" in err &&
+    typeof err.status === "number"
+  ) {
+    res.status(err.status).json({ message: err.message });
     return;
   }
 

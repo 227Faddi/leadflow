@@ -1,63 +1,58 @@
 import bcrypt from "bcrypt";
 import { Request, Response } from "express";
-import jwt, { JwtPayload, SignOptions } from "jsonwebtoken";
+import jwt, { SignOptions } from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
-import { BadRequestError } from "../utils/errors.js";
+import { getUserId } from "../utils/getUserId.js";
+import {
+  BadRequestError,
+  ForbiddenError,
+  UnauthorizedError,
+} from "../utils/errors.js";
+import { isTokenPayload } from "../utils/tokens.js";
 
 export default {
-  refresh: (req: Request, res: Response) => {
-    const cookies = req.cookies;
-
-    if (!cookies?.jwt) {
-      res.status(401).json({ message: "Unauthorized" });
-      return;
+  refresh: async (req: Request, res: Response) => {
+    const refreshToken = req.cookies?.jwt;
+    if (!refreshToken) {
+      throw new UnauthorizedError();
     }
 
-    const refreshToken = cookies.jwt;
-
-    jwt.verify(
-      refreshToken,
-      env.JWT_REFRESH_TOKEN_SECRET,
-      async (err: Error | null, decoded: string | JwtPayload | undefined) => {
-        if (err) {
-          if (err.name === "TokenExpiredError") {
-            res.clearCookie("jwt", {
-              httpOnly: true,
-              secure: true,
-              sameSite: "none",
-            });
-            return res.status(401).json({ message: "Refresh token expired" });
-          }
-          return res.status(403).json({ message: "Forbidden" });
-        }
-
-        const foundUser = await User.findOne({
-          where: { id: (decoded as JwtPayload).id },
+    // jwt.verify without a callback returns the payload or throws
+    let payload;
+    try {
+      payload = jwt.verify(refreshToken, env.JWT_REFRESH_TOKEN_SECRET);
+    } catch (err) {
+      if (err instanceof jwt.TokenExpiredError) {
+        res.clearCookie("jwt", {
+          httpOnly: true,
+          secure: true,
+          sameSite: "none",
         });
+        throw new UnauthorizedError("Refresh token expired");
+      }
+      throw new ForbiddenError();
+    }
 
-        if (!foundUser) {
-          res.status(401).json({ message: "Unauthorized" });
-          return;
-        }
+    if (!isTokenPayload(payload)) {
+      throw new ForbiddenError();
+    }
 
-        const accessToken = jwt.sign(
-          {
-            user: {
-              id: foundUser.dataValues.id,
-            },
-          },
-          env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-          {
-            expiresIn:
-              env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"],
-          }
-        );
+    const foundUser = await User.findOne({ where: { id: payload.id } });
+    if (!foundUser) {
+      throw new UnauthorizedError();
+    }
 
-        res.json({ accessToken });
+    const accessToken = jwt.sign(
+      { id: foundUser.dataValues.id },
+      env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
+      {
+        expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"],
       }
     );
+
+    res.json({ accessToken });
   },
 
   login: async (req: Request, res: Response) => {
@@ -77,11 +72,7 @@ export default {
     }
 
     const accessToken = jwt.sign(
-      {
-        user: {
-          id: user.dataValues.id,
-        },
-      },
+      { id: user.dataValues.id },
       env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
       { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
     );
@@ -142,11 +133,7 @@ export default {
     const user = await User.create(req.body);
 
     const accessToken = jwt.sign(
-      {
-        user: {
-          id: user.dataValues.id,
-        },
-      },
+      { id: user.dataValues.id },
       env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
       { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
     );
@@ -193,7 +180,7 @@ export default {
 
   socialCallback: (req: Request, res: Response) => {
     const refreshToken = jwt.sign(
-      { id: req.user?.id },
+      { id: getUserId(req) },
       env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
       {
         expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
