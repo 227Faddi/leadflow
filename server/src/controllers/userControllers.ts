@@ -48,8 +48,10 @@ export default {
       });
       userUpdates.profileImg = result.secure_url;
       userUpdates.cloudinaryId = result.public_id;
-      // Delete old image in cloudinary
-      await cloudinary.uploader.destroy(user.cloudinaryId);
+      // Delete the old image in cloudinary (if the user had uploaded one)
+      if (user.cloudinaryId) {
+        await cloudinary.uploader.destroy(user.cloudinaryId);
+      }
     }
 
     await user.update(userUpdates, {
@@ -107,10 +109,12 @@ export default {
       );
     }
 
-    user.destroy();
+    await user.destroy();
 
-    // Delete old image in cloudinary
-    await cloudinary.uploader.destroy(user.cloudinaryId);
+    // Delete the uploaded image in cloudinary (users with the default avatar have none)
+    if (user.cloudinaryId) {
+      await cloudinary.uploader.destroy(user.cloudinaryId);
+    }
 
     res.clearCookie("jwt", {
       httpOnly: true,
