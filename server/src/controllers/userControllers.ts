@@ -4,18 +4,22 @@ import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
 import { BadRequestError, NotFoundError } from "../utils/errors.js";
-import { getUserId } from "../utils/user.js";
+import {
+  getUserId,
+  HIDDEN_USER_FIELDS,
+  toPublicUser,
+} from "../utils/user.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
     const user = await User.findOne({
       where: { id: getUserId(req) },
-      attributes: { exclude: ["password", "createdAt", "updatedAt"] },
+      attributes: { exclude: HIDDEN_USER_FIELDS },
     });
     if (!user) {
       throw new NotFoundError("User not found");
     }
-    res.status(200).send(user);
+    res.status(200).send(toPublicUser(user));
   },
 
   updateUser: async (req: Request, res: Response) => {
@@ -25,6 +29,7 @@ export default {
 
     const user = await User.findOne({
       where: { id: getUserId(req) },
+      attributes: { exclude: HIDDEN_USER_FIELDS },
     });
 
     if (!user) {
@@ -51,7 +56,7 @@ export default {
       fields: ["username", "profileImg", "cloudinaryId"],
     });
 
-    res.status(200).send(user);
+    res.status(200).send(toPublicUser(user));
   },
 
   updatePassword: async (req: Request, res: Response) => {

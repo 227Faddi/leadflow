@@ -34,7 +34,6 @@ export type User = {
   username: string;
   email: string;
   profileImg: string;
-  cloudinaryId: string;
 };
 
 export type Lead = {
