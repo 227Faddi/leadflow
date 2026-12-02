@@ -94,6 +94,25 @@ export default {
     const { username, email, password, confirmPassword } = req.body;
     const profileImg = req.file;
 
+    // Check values
+    if (password != confirmPassword) {
+      throw new BadRequestError("Passwords do not match");
+    }
+
+    const userExists = await User.findOne({ where: { email: email } });
+    if (userExists) {
+      throw new BadRequestError(
+        "User email already exists. Please log in instead"
+      );
+    }
+
+    const usernameTaken = await User.findOne({ where: { username } });
+    if (usernameTaken) {
+      throw new BadRequestError(
+        "Username already taken. Please choose another one"
+      );
+    }
+
     // Profile Image
     let profileImgUrl = env.AVATAR_DICEBEAR_URL + username;
     let cloudinaryId: string | undefined;
@@ -104,18 +123,6 @@ export default {
       });
       profileImgUrl = result.secure_url;
       cloudinaryId = result.public_id;
-    }
-
-    // Check Values
-    if (password != confirmPassword) {
-      throw new BadRequestError("Passwords do not match");
-    }
-
-    const userExists = await User.findOne({ where: { email: email } });
-    if (userExists) {
-      throw new BadRequestError(
-        "User email already exists. Please log in instead"
-      );
     }
 
     // Hash password
