@@ -16,8 +16,7 @@
     "noImplicitAny": true,
     "noEmitOnError": true,
     "checkJs": true,
-    "types": ["node", "express"],
-    "typeRoots": ["./src/types", "./node_modules/@types"]
+    "types": ["node", "express"]
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
