@@ -38,7 +38,7 @@ const passportConfig = (passport: PassportStatic) => {
             done(null, newUser);
           }
         } catch (err) {
-          console.error(err);
+          done(err);
         }
       }
     )
@@ -84,7 +84,7 @@ const passportConfig = (passport: PassportStatic) => {
             done(null, newUser);
           }
         } catch (err) {
-          console.error(err);
+          done(err);
         }
       }
     )
