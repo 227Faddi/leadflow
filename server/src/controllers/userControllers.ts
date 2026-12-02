@@ -4,11 +4,8 @@ import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
 import { BadRequestError, NotFoundError } from "../utils/errors.js";
-import {
-  getUserId,
-  HIDDEN_USER_FIELDS,
-  toPublicUser,
-} from "../utils/user.js";
+import { getUserId, HIDDEN_USER_FIELDS, toPublicUser } from "../utils/user.js";
+import { REFRESH_COOKIE_OPTIONS } from "../utils/tokens.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
@@ -116,11 +113,7 @@ export default {
       await cloudinary.uploader.destroy(user.cloudinaryId);
     }
 
-    res.clearCookie("jwt", {
-      httpOnly: true,
-      sameSite: "none",
-      secure: true,
-    });
+    res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
 
     res.status(200).json({ message: "User deleted successfully" });
   },

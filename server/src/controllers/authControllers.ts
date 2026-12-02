@@ -4,13 +4,13 @@ import jwt, { SignOptions } from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
-import { getUserId } from "../utils/user.js";
 import {
   BadRequestError,
   ForbiddenError,
   UnauthorizedError,
 } from "../utils/errors.js";
-import { isTokenPayload } from "../utils/tokens.js";
+import { isTokenPayload, REFRESH_COOKIE_OPTIONS } from "../utils/tokens.js";
+import { getUserId } from "../utils/user.js";
 
 export default {
   refresh: async (req: Request, res: Response) => {
@@ -25,11 +25,7 @@ export default {
       payload = jwt.verify(refreshToken, env.JWT_REFRESH_TOKEN_SECRET);
     } catch (err) {
       if (err instanceof jwt.TokenExpiredError) {
-        res.clearCookie("jwt", {
-          httpOnly: true,
-          secure: true,
-          sameSite: "none",
-        });
+        res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
         throw new UnauthorizedError("Refresh token expired");
       }
       throw new ForbiddenError();
@@ -87,10 +83,7 @@ export default {
 
     // Create secure cookie with refresh token
     res.cookie("jwt", refreshToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      domain: env.BASE_DOMAIN,
+      ...REFRESH_COOKIE_OPTIONS,
       maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
     });
 
@@ -153,10 +146,7 @@ export default {
 
     // Create secure cookie with refresh token
     res.cookie("jwt", refreshToken, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-      domain: env.BASE_DOMAIN,
+      ...REFRESH_COOKIE_OPTIONS,
       maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
     });
 
@@ -173,12 +163,7 @@ export default {
       res.sendStatus(204);
       return;
     }
-    res.clearCookie("jwt", {
-      httpOnly: true,
-      sameSite: "none",
-      secure: true,
-      domain: env.BASE_DOMAIN,
-    });
+    res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
 
     res.status(200).json({ message: "Cookie cleared" });
   },
@@ -193,9 +178,7 @@ export default {
     );
 
     res.cookie("jwt", refreshToken, {
-      httpOnly: true,
-      secure: true,
-      domain: env.BASE_DOMAIN,
+      ...REFRESH_COOKIE_OPTIONS,
       maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
     });
 
