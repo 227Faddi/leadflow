@@ -3,8 +3,8 @@ import { Request, Response } from "express";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
-import { getUserId } from "../utils/getUserId.js";
 import { BadRequestError, NotFoundError } from "../utils/errors.js";
+import { getUserId } from "../utils/getUserId.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
@@ -47,7 +47,9 @@ export default {
       await cloudinary.uploader.destroy(user.cloudinaryId);
     }
 
-    await user.update(userUpdates);
+    await user.update(userUpdates, {
+      fields: ["username", "profileImg", "cloudinaryId"],
+    });
 
     res.status(200).send(user);
   },

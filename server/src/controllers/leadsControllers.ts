@@ -20,8 +20,15 @@ export default {
   },
 
   addLead: async (req: Request, res: Response) => {
-    const newLead = req.body;
-    await Lead.create({ ...newLead, userId: getUserId(req) });
+    const { name, email, industry, phone, location } = req.body;
+    await Lead.create({
+      name,
+      email,
+      industry,
+      phone,
+      location,
+      userId: getUserId(req),
+    });
     res.status(200).send({ message: "Lead added successfully" });
   },
 

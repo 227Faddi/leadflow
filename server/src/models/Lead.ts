@@ -1,4 +1,5 @@
 import {
+  CreationOptional,
   DataTypes,
   InferAttributes,
   InferCreationAttributes,
@@ -37,13 +38,13 @@ export interface LeadModel
     InferAttributes<LeadModel>,
     InferCreationAttributes<LeadModel>
   > {
-  id: string;
+  id: CreationOptional<string>;
   name: string;
   email: string;
   industry: Industry;
   phone: string;
   location: string;
-  status: Status;
+  status: CreationOptional<Status>;
   userId: UserModel['id'];
 }
 

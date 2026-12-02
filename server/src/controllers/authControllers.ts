@@ -102,15 +102,15 @@ export default {
     const profileImg = req.file;
 
     // Profile Image
-    if (!profileImg) {
-      req.body.profileImg = env.AVATAR_DICEBEAR_URL + username;
-    } else {
+    let profileImgUrl = env.AVATAR_DICEBEAR_URL + username;
+    let cloudinaryId: string | undefined;
+    if (profileImg) {
       const customName = `profile_picture_${username}_${Date.now()}`;
       const result = await cloudinary.uploader.upload(profileImg.path, {
         public_id: customName,
       });
-      req.body.profileImg = result.secure_url;
-      req.body.cloudinaryId = result.public_id;
+      profileImgUrl = result.secure_url;
+      cloudinaryId = result.public_id;
     }
 
     // Check Values
@@ -128,9 +128,14 @@ export default {
     // Hash password
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
-    req.body.password = hashedPassword;
 
-    const user = await User.create(req.body);
+    const user = await User.create({
+      username,
+      email,
+      password: hashedPassword,
+      profileImg: profileImgUrl,
+      cloudinaryId,
+    });
 
     const accessToken = jwt.sign(
       { id: user.dataValues.id },
