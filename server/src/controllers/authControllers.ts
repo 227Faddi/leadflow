@@ -4,7 +4,7 @@ import jwt, { SignOptions } from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
-import { getUserId } from "../utils/getUserId.js";
+import { getUserId } from "../utils/user.js";
 import {
   BadRequestError,
   ForbiddenError,

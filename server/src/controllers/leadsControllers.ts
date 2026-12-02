@@ -4,7 +4,7 @@ import sequelize from "../config/database.js";
 import { env } from "../config/index.js";
 import Lead from "../models/Lead.js";
 import User from "../models/User.js";
-import { getUserId } from "../utils/getUserId.js";
+import { getUserId } from "../utils/user.js";
 import { AppError, BadRequestError, NotFoundError } from "../utils/errors.js";
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });

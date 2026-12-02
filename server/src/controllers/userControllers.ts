@@ -4,7 +4,7 @@ import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";
 import { BadRequestError, NotFoundError } from "../utils/errors.js";
-import { getUserId } from "../utils/getUserId.js";
+import { getUserId } from "../utils/user.js";
 
 export default {
   getUser: async (req: Request, res: Response) => {
