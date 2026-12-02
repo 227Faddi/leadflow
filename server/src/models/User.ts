@@ -8,11 +8,10 @@ import {
 import sequelize from "../config/database.js";
 import Lead from "./Lead.js";
 
-export interface UserModel
-  extends Model<
-    InferAttributes<UserModel>,
-    InferCreationAttributes<UserModel>
-  > {
+export interface UserModel extends Model<
+  InferAttributes<UserModel>,
+  InferCreationAttributes<UserModel>
+> {
   id: CreationOptional<string>;
   username: string;
   email: string;
@@ -21,6 +20,8 @@ export interface UserModel
   cloudinaryId: CreationOptional<string>;
   googleId: CreationOptional<string>;
   githubId: CreationOptional<string>;
+  createdAt: CreationOptional<Date>;
+  updatedAt: CreationOptional<Date>;
 }
 
 const User = sequelize.define<UserModel>("User", {
@@ -62,6 +63,14 @@ const User = sequelize.define<UserModel>("User", {
     type: DataTypes.STRING,
     allowNull: true,
     unique: true,
+  },
+  createdAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
+  },
+  updatedAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
   },
 });
 
