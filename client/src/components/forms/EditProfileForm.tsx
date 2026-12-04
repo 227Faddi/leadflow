@@ -12,7 +12,7 @@ const EditProfileForm = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<EditProfile>({
+  } = useForm({
     resolver: zodResolver(editProfileSchema),
     defaultValues: { username: user?.username },
   });

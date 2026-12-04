@@ -14,7 +14,7 @@ const SignupForm = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<SignupFormData>({ resolver: zodResolver(signupSchema) });
+  } = useForm({ resolver: zodResolver(signupSchema) });
 
   const { signup } = useSignup();
 
