@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { emailSchema } from "./fields.js";
 
 export const statuses = [
   "new",
@@ -33,13 +34,7 @@ export const createLeadSchema = z.object({
     .min(1, "Name is required.")
     .max(30, "Name cannot exceed 30 characters."),
 
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, "Email is required.")
-    .max(30, "Email cannot exceed 30 characters.")
-    .pipe(z.email("Please enter a valid email address.")),
+  email: emailSchema,
 
   industry: z.enum(industries),
 

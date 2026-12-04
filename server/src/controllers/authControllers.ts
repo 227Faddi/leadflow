@@ -91,13 +91,8 @@ export default {
   },
 
   signup: async (req: Request, res: Response) => {
-    const { username, email, password, confirmPassword } = req.body;
+    const { username, email, password } = req.body;
     const profileImg = req.file;
-
-    // Check values
-    if (password != confirmPassword) {
-      throw new BadRequestError("Passwords do not match");
-    }
 
     const userExists = await User.findOne({ where: { email: email } });
     if (userExists) {

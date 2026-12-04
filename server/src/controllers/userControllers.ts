@@ -69,7 +69,7 @@ export default {
   },
 
   updatePassword: async (req: Request, res: Response) => {
-    const { currentPassword, newPassword, confirmPassword } = req.body;
+    const { currentPassword, newPassword } = req.body;
 
     const user = await User.findOne({
       where: { id: getUserId(req) },
@@ -81,10 +81,6 @@ export default {
 
     if (user.id === env.GUEST_ID) {
       throw new BadRequestError("Sorry you can not modify this profile");
-    }
-
-    if (newPassword != confirmPassword) {
-      throw new BadRequestError("Passwords do not match");
     }
 
     // Check current password

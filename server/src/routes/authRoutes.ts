@@ -1,15 +1,22 @@
 import express from "express";
 import passport from "passport";
+import { loginSchema, signupSchema } from "@leadflow/shared";
 import { env } from "../config/index.js";
 import authControllers from "../controllers/authControllers.js";
 import upload from "../middleware/multer.js";
+import { validate } from "../middleware/validate.js";
 
 const router = express.Router();
 
 router.get("/refresh", authControllers.refresh);
-router.post("/login", authControllers.login);
+router.post("/login", validate(loginSchema), authControllers.login);
 router.post("/logout", authControllers.logout);
-router.post("/signup", upload.single("profileImg"), authControllers.signup);
+router.post(
+  "/signup",
+  upload.single("profileImg"),
+  validate(signupSchema),
+  authControllers.signup
+);
 
 router.get(
   "/google",
