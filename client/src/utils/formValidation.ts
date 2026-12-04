@@ -117,7 +117,7 @@ export const changePasswordSchema = z
     currentPassword: z.string().min(1, { message: "Password is required." }),
     newPassword: z
       .string()
-      .min(1, { message: "New Password must be at least 8 characters long." }),
+      .min(8, { message: "New Password must be at least 8 characters long." }),
     confirmPassword: z
       .string()
       .min(1, { message: "Confirm Password is required." }),
