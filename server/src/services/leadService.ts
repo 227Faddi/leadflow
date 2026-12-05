@@ -25,7 +25,17 @@ export const getLead = async (userId: string, id: string) => {
   return lead;
 };
 
-export const createLead = (userId: string, data: CreateLeadInput) => {
+// Every visitor shares the guest's demo leads, so the guest can only change their status
+const assertNotGuest = (userId: string) => {
+  if (userId === GUEST_USER_ID) {
+    throw new ForbiddenError(
+      "The guest demo can only change lead statuses. Create an account to add, edit or delete leads."
+    );
+  }
+};
+
+export const createLead = async (userId: string, data: CreateLeadInput) => {
+  assertNotGuest(userId);
   const { name, email, industry, phone, location } = data;
   return Lead.create({ name, email, industry, phone, location, userId });
 };
@@ -35,6 +45,7 @@ export const updateLead = async (
   id: string,
   data: UpdateLeadInput
 ) => {
+  assertNotGuest(userId);
   const lead = await getLead(userId, id);
   // Only these fields can be changed; fields that weren't sent keep their value
   await lead.update(data, {
@@ -51,21 +62,13 @@ export const updateLeadStatus = async (
   await lead.update({ status });
 };
 
-const assertGuestCanDelete = (userId: string) => {
-  if (userId === GUEST_USER_ID) {
-    throw new ForbiddenError(
-      "Leads can't be deleted in the guest demo. Create an account to manage your own leads."
-    );
-  }
-};
-
 export const deleteLead = async (userId: string, id: string) => {
-  assertGuestCanDelete(userId);
+  assertNotGuest(userId);
   await Lead.destroy({ where: { id, userId } });
 };
 
 export const deleteAllLeads = async (userId: string) => {
-  assertGuestCanDelete(userId);
+  assertNotGuest(userId);
   await Lead.destroy({ where: { userId } });
 };
 
