@@ -51,15 +51,21 @@ export const updateLeadStatus = async (
   await lead.update({ status });
 };
 
-export const deleteLead = (userId: string, id: string) =>
-  Lead.destroy({ where: { id, userId } });
-
-export const deleteAllLeads = async (userId: string) => {
+const assertGuestCanDelete = (userId: string) => {
   if (userId === GUEST_USER_ID) {
     throw new ForbiddenError(
-      "Sorry you can not delete this profile, create a new one instead"
+      "Leads can't be deleted in the guest demo. Create an account to manage your own leads."
     );
   }
+};
+
+export const deleteLead = async (userId: string, id: string) => {
+  assertGuestCanDelete(userId);
+  await Lead.destroy({ where: { id, userId } });
+};
+
+export const deleteAllLeads = async (userId: string) => {
+  assertGuestCanDelete(userId);
   await Lead.destroy({ where: { userId } });
 };
 
