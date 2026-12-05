@@ -1,6 +1,5 @@
 import bcrypt from "bcrypt";
 import type { Request, Response } from "express";
-import type { SignOptions } from "jsonwebtoken";
 import jwt from "jsonwebtoken";
 import { env } from "../config/index.ts";
 import cloudinary from "../middleware/cloudinary.ts";
@@ -43,9 +42,9 @@ export default {
 
     const accessToken = jwt.sign(
       { id: foundUser.dataValues.id },
-      env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
+      env.JWT_ACCESS_TOKEN_SECRET,
       {
-        expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"],
+        expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
       }
     );
 
@@ -70,15 +69,15 @@ export default {
 
     const accessToken = jwt.sign(
       { id: user.dataValues.id },
-      env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
+      env.JWT_ACCESS_TOKEN_SECRET,
+      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION }
     );
 
     const refreshToken = jwt.sign(
       { id: user.dataValues.id },
-      env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
+      env.JWT_REFRESH_TOKEN_SECRET,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
       }
     );
 
@@ -135,15 +134,15 @@ export default {
 
     const accessToken = jwt.sign(
       { id: user.dataValues.id },
-      env.JWT_ACCESS_TOKEN_SECRET as jwt.Secret,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION as SignOptions["expiresIn"] }
+      env.JWT_ACCESS_TOKEN_SECRET,
+      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION }
     );
 
     const refreshToken = jwt.sign(
       { id: user.dataValues.id },
-      env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
+      env.JWT_REFRESH_TOKEN_SECRET,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
       }
     );
 
@@ -174,9 +173,9 @@ export default {
   socialCallback: (req: Request, res: Response) => {
     const refreshToken = jwt.sign(
       { id: getUserId(req) },
-      env.JWT_REFRESH_TOKEN_SECRET as jwt.Secret,
+      env.JWT_REFRESH_TOKEN_SECRET,
       {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION as SignOptions["expiresIn"],
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
       }
     );
 
