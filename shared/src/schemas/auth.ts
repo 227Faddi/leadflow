@@ -3,7 +3,7 @@ import { emailSchema, usernameSchema } from "./fields.ts";
 
 export const loginSchema = z.object({
   email: emailSchema,
-  password: z.string().min(1, "Password is required."),
+  password: z.string().nonempty("Password is required."),
 });
 
 export const signupSchema = z
@@ -11,7 +11,7 @@ export const signupSchema = z
     username: usernameSchema,
     email: emailSchema,
     password: z.string().min(8, "Password must be at least 8 characters long."),
-    confirmPassword: z.string().min(1, "Confirm Password is required."),
+    confirmPassword: z.string().nonempty("Confirm Password is required."),
   })
   .refine((data) => data.password === data.confirmPassword, {
     error: "Passwords do not match.",

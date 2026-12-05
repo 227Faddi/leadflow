@@ -31,7 +31,7 @@ export const createLeadSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Name is required.")
+    .nonempty("Name is required.")
     .max(30, "Name cannot exceed 30 characters."),
 
   email: emailSchema,
@@ -48,7 +48,7 @@ export const createLeadSchema = z.object({
   location: z
     .string()
     .trim()
-    .min(1, "Location is required.")
+    .nonempty("Location is required.")
     .max(30, "Location cannot exceed 30 characters."),
 });
 
