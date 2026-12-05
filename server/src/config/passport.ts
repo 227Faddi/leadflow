@@ -12,7 +12,7 @@ const passportConfig = (passport: PassportStatic) => {
         clientSecret: env.GOOGLE_CLIENT_SECRET,
         callbackURL: env.GOOGLE_CALLBACK_URL,
       },
-      async (accessToken, refreshToken, profile, done) => {
+      async (_accessToken, _refreshToken, profile, done) => {
         const id = profile.id as string;
         const email = profile?.emails?.[0].value as string;
         const username = profile.name?.givenName as string;
@@ -52,8 +52,8 @@ const passportConfig = (passport: PassportStatic) => {
         callbackURL: env.GITHUB_CALLBACK_URL,
       },
       async (
-        accessToken: string,
-        refreshToken: string,
+        _accessToken: string,
+        _refreshToken: string,
         profile: Profile,
         done: (err: unknown, user?: unknown) => void
       ) => {

@@ -1,22 +1,16 @@
 {
-  "$schema": "https://json.schemastore.org/tsconfig",
-  "_version": "23.0.0",
-
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
+    "target": "es2023",
     "lib": ["es2023"],
     "module": "node16",
-    "target": "es2023",
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
     "moduleResolution": "node16",
+    "esModuleInterop": true,
+    "rootDir": "./src",
     "outDir": "./dist",
     "tsBuildInfoFile": "./dist/.tsbuildinfo",
-    "rootDir": "./src",
     "sourceMap": true,
-    "noImplicitAny": true,
     "noEmitOnError": true,
-    "checkJs": true,
     "types": ["node", "express"]
   },
   "references": [{ "path": "../shared" }],
