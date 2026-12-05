@@ -1,3 +1,4 @@
+import { emailTakenMessages } from "@leadflow/shared";
 import bcrypt from "bcrypt";
 import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
@@ -10,7 +11,7 @@ import {
   UnauthorizedError,
 } from "../utils/errors.ts";
 import { isTokenPayload, REFRESH_COOKIE_OPTIONS } from "../utils/tokens.ts";
-import { getUserId } from "../utils/user.ts";
+import { getSignInMethod, getUserId } from "../utils/user.ts";
 
 export default {
   refresh: async (req: Request, res: Response) => {
@@ -93,10 +94,11 @@ export default {
     const { username, email, password } = req.body;
     const profileImg = req.file;
 
+    // Tell the user how the existing account signs in (password, Google or GitHub)
     const userExists = await User.findOne({ where: { email: email } });
     if (userExists) {
       throw new BadRequestError(
-        "User email already exists. Please log in instead"
+        emailTakenMessages[getSignInMethod(userExists)]
       );
     }
 
