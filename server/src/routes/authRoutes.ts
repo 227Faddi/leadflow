@@ -1,9 +1,9 @@
 import express from "express";
 import passport from "passport";
 import { loginSchema, signupSchema } from "@leadflow/shared";
-import { env } from "../config/index.ts";
 import authControllers from "../controllers/authControllers.ts";
 import upload from "../middleware/multer.ts";
+import { oauthCallback } from "../middleware/oauthCallback.ts";
 import { validate } from "../middleware/validate.ts";
 
 const router = express.Router();
@@ -25,10 +25,7 @@ router.get(
 
 router.get(
   "/google/callback",
-  passport.authenticate("google", {
-    session: false,
-    failureRedirect: env.CLIENT_URL,
-  }),
+  oauthCallback("google"),
   authControllers.socialCallback
 );
 
@@ -39,10 +36,7 @@ router.get(
 
 router.get(
   "/github/callback",
-  passport.authenticate("github", {
-    session: false,
-    failureRedirect: env.CLIENT_URL,
-  }),
+  oauthCallback("github"),
   authControllers.socialCallback
 );
 

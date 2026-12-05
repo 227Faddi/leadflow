@@ -1,3 +1,4 @@
+import type { SignInMethod } from "@leadflow/shared";
 import type { Request } from "express";
 import type { InferAttributes } from "sequelize";
 import type { UserModel } from "../models/User.ts";
@@ -22,3 +23,13 @@ export const toPublicUser = (user: UserModel) => ({
   email: user.email,
   profileImg: user.profileImg,
 });
+
+export const getSignInMethod = (user: UserModel): SignInMethod => {
+  if (user.googleId) {
+    return "google";
+  }
+  if (user.githubId) {
+    return "github";
+  }
+  return "password";
+};
