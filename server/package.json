@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "leadflow api",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "dist/server.js",
   "scripts": {
     "build": "cross-env NODE_ENV=production tsc -b",
-    "start": "cross-env NODE_ENV=production node dist/index.js",
+    "start": "cross-env NODE_ENV=production node dist/server.js",
     "predev": "tsc -b ../shared",
-    "dev": "cross-env NODE_ENV=development node --watch src/index.ts",
+    "dev": "cross-env NODE_ENV=development node --watch src/server.ts",
     "format": "prettier --write .",
     "lint": "npx eslint ."
   },

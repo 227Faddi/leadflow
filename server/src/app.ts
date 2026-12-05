@@ -3,7 +3,6 @@ import cors from "cors";
 import express from "express";
 import morgan from "morgan";
 import passport from "passport";
-import { synchronizeTables } from "./config/database.ts";
 import { env } from "./config/index.ts";
 import passportConfig from "./config/passport.ts";
 import { errorHandler } from "./middleware/errorHandler.ts";
@@ -15,8 +14,6 @@ const app = express();
 
 app.use(passport.initialize());
 passportConfig(passport);
-
-synchronizeTables();
 
 if (env.NODE_ENV === "development") {
   app.use(morgan("dev"));
@@ -40,6 +37,4 @@ app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
 app.use(errorHandler);
 
-app.listen(env.SERVER_PORT, () => {
-  console.log(`Server is running on port ${env.SERVER_PORT}`);
-});
+export default app;

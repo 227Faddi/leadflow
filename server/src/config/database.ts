@@ -1,24 +1,19 @@
+import pg from "pg";
 import { Sequelize } from "sequelize";
 import { env } from "./index.ts";
-import pg from "pg";
 
 const sequelize = new Sequelize(env.DB_STRING, {
   dialectModule: pg,
 });
 
-try {
-  await sequelize.authenticate();
-  console.log("Connection has been established successfully.");
-} catch (error) {
-  console.error("Unable to connect to the database:", error);
-}
-
-export const synchronizeTables = async () => {
+export const connectDatabase = async () => {
   try {
+    await sequelize.authenticate();
+    console.log("Connection has been established successfully.");
     await sequelize.sync();
     console.log("Database synchronized successfully.");
   } catch (err) {
-    console.error("Database synchronization failed:", err);
+    console.error("Unable to connect to the database:", err);
   }
 };
 
