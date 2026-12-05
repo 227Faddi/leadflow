@@ -33,9 +33,8 @@ const refreshAuthLogic = async (failedRequest: any) => {
       return Promise.reject("Refresh token expired");
     }
 
-    failedRequest.response.config.headers[
-      "Authorization"
-    ] = `Bearer ${accessToken}`;
+    failedRequest.response.config.headers["Authorization"] =
+      `Bearer ${accessToken}`;
 
     updateAxiosHeader(accessToken);
 
@@ -46,6 +45,7 @@ const refreshAuthLogic = async (failedRequest: any) => {
   }
 };
 
+// 401: token is missing, invalid or expired
 createAuthRefreshInterceptor(axiosInstance, refreshAuthLogic, {
-  statusCodes: [401, 403],
+  statusCodes: [401],
 });

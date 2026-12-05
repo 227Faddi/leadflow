@@ -6,7 +6,7 @@ import type {
 import sequelize from "../config/database.ts";
 import { env } from "../config/index.ts";
 import Lead from "../models/Lead.ts";
-import { BadRequestError, NotFoundError } from "../utils/errors.ts";
+import { ForbiddenError, NotFoundError } from "../utils/errors.ts";
 import { generateInsights, generateLeadMessage } from "./aiService.ts";
 
 // Every query is scoped to the user, so nobody can read or change another user's leads
@@ -56,7 +56,7 @@ export const deleteLead = (userId: string, id: string) =>
 
 export const deleteAllLeads = async (userId: string) => {
   if (userId === env.GUEST_ID) {
-    throw new BadRequestError(
+    throw new ForbiddenError(
       "Sorry you can not delete this profile, create a new one instead"
     );
   }

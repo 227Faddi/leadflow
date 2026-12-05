@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { verifyAccessToken } from "../services/tokenService.ts";
-import { ForbiddenError, UnauthorizedError } from "../utils/errors.ts";
+import { UnauthorizedError } from "../utils/errors.ts";
 
 const verifyJWT = (req: Request, _res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
@@ -13,7 +13,7 @@ const verifyJWT = (req: Request, _res: Response, next: NextFunction) => {
   try {
     req.user = { id: verifyAccessToken(token) };
   } catch {
-    throw new ForbiddenError();
+    throw new UnauthorizedError();
   }
   next();
 };

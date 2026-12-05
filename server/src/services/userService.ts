@@ -3,7 +3,11 @@ import bcrypt from "bcrypt";
 import type { FindOptions } from "sequelize";
 import { env } from "../config/index.ts";
 import User, { type UserModel } from "../models/User.ts";
-import { BadRequestError, NotFoundError } from "../utils/errors.ts";
+import {
+  BadRequestError,
+  ForbiddenError,
+  NotFoundError,
+} from "../utils/errors.ts";
 import { hashPassword } from "../utils/password.ts";
 import { HIDDEN_USER_FIELDS, toPublicUser } from "../utils/user.ts";
 import { deleteProfileImage, uploadProfileImage } from "./imageService.ts";
@@ -22,7 +26,7 @@ const findUser = async (
 // The guest account is shared by every visitor, so it can't be changed
 const assertNotGuest = (user: UserModel, message: string) => {
   if (user.id === env.GUEST_ID) {
-    throw new BadRequestError(message);
+    throw new ForbiddenError(message);
   }
 };
 

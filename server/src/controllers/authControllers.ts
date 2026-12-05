@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/index.ts";
 import * as authService from "../services/authService.ts";
 import { signAccessToken, signRefreshToken } from "../services/tokenService.ts";
-import { ForbiddenError, UnauthorizedError } from "../utils/errors.ts";
+import { UnauthorizedError } from "../utils/errors.ts";
 import {
   clearRefreshCookie,
   REFRESH_COOKIE_NAME,
@@ -37,7 +37,7 @@ export default {
         throw new UnauthorizedError("Refresh token expired");
       }
       if (err instanceof jwt.JsonWebTokenError) {
-        throw new ForbiddenError();
+        throw new UnauthorizedError();
       }
       throw err;
     }
