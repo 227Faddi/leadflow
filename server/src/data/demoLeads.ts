@@ -1,0 +1,103 @@
+import type { CreateLeadInput, Status } from "@leadflow/shared";
+
+// Leads the guest account starts with, so the demo dashboard isn't empty.
+// They cover every status and several industries, so each chart has data.
+// Contact details are fake: example.com emails and 555 phone numbers.
+export const demoLeads: (CreateLeadInput & { status: Status })[] = [
+  {
+    name: "Ava Thompson",
+    email: "ava@brightpixel.example.com",
+    industry: "technology",
+    phone: "+1 555 010 1001",
+    location: "Austin, TX",
+    status: "new",
+  },
+  {
+    name: "Liam Chen",
+    email: "liam@cloudnine.example.com",
+    industry: "technology",
+    phone: "+1 555 010 1002",
+    location: "San Francisco, CA",
+    status: "contacted",
+  },
+  {
+    name: "Sofia Martinez",
+    email: "sofia@greenleaf.example.com",
+    industry: "healthcare",
+    phone: "+1 555 010 1003",
+    location: "Miami, FL",
+    status: "negotiating",
+  },
+  {
+    name: "Noah Williams",
+    email: "noah@ledgerly.example.com",
+    industry: "finance",
+    phone: "+1 555 010 1004",
+    location: "New York, NY",
+    status: "converted",
+  },
+  {
+    name: "Emma Johnson",
+    email: "emma@shopnest.example.com",
+    industry: "retail",
+    phone: "+1 555 010 1005",
+    location: "Chicago, IL",
+    status: "new",
+  },
+  {
+    name: "Lucas Brown",
+    email: "lucas@baybistro.example.com",
+    industry: "food&Beverage",
+    phone: "+1 555 010 1006",
+    location: "Seattle, WA",
+    status: "contacted",
+  },
+  {
+    name: "Mia Davis",
+    email: "mia@learnloop.example.com",
+    industry: "education",
+    phone: "+1 555 010 1007",
+    location: "Boston, MA",
+    status: "disqualified",
+  },
+  {
+    name: "Ethan Wilson",
+    email: "ethan@stonebuild.example.com",
+    industry: "construction",
+    phone: "+1 555 010 1008",
+    location: "Denver, CO",
+    status: "negotiating",
+  },
+  {
+    name: "Olivia Garcia",
+    email: "olivia@homekey.example.com",
+    industry: "realEstate",
+    phone: "+1 555 010 1009",
+    location: "Phoenix, AZ",
+    status: "converted",
+  },
+  {
+    name: "James Lee",
+    email: "james@fitforge.example.com",
+    industry: "fitness",
+    phone: "+1 555 010 1010",
+    location: "Portland, OR",
+    status: "new",
+  },
+  {
+    name: "Isabella Clark",
+    email: "bella@harborinn.example.com",
+    industry: "hospitality",
+    phone: "+1 555 010 1011",
+    location: "San Diego, CA",
+    status: "contacted",
+  },
+  {
+    name: "Benjamin Hall",
+    email: "ben@autoprime.example.com",
+    industry: "automotive",
+    phone: "+1 555 010 1012",
+    location: "Detroit, MI",
+    status: "disqualified",
+  },
+];
