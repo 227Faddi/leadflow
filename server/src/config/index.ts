@@ -17,7 +17,7 @@ const httpUrl = z.url({ protocol: /^https?$/ });
 
 const envSchema = z.object({
   // Server
-  NODE_ENV: z.enum(["development", "production"]),
+  NODE_ENV: z.enum(["development", "production", "test"]),
   SERVER_PORT: z.coerce.number().int().positive(),
   CLIENT_URL: httpUrl,
   BASE_DOMAIN: required,
