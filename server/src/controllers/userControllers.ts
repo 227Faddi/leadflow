@@ -83,8 +83,15 @@ export default {
       throw new BadRequestError("Sorry you can not modify this profile");
     }
 
+    // Accounts created with Google or GitHub have no password
+    if (!user.password) {
+      throw new BadRequestError(
+        "This account uses Google or GitHub sign-in and has no password to change"
+      );
+    }
+
     // Check current password
-    if (!(await bcrypt.compare(currentPassword, user.dataValues.password))) {
+    if (!(await bcrypt.compare(currentPassword, user.password))) {
       throw new BadRequestError("Invalid password. Please try again");
     }
 

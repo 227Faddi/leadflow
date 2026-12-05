@@ -41,7 +41,7 @@ export default {
     }
 
     const accessToken = jwt.sign(
-      { id: foundUser.dataValues.id },
+      { id: foundUser.id },
       env.JWT_ACCESS_TOKEN_SECRET,
       {
         expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
@@ -56,10 +56,11 @@ export default {
 
     const user = await User.findOne({ where: { email: email } });
 
-    if (user?.dataValues.id !== env.GUEST_ID) {
+    if (user?.id !== env.GUEST_ID) {
       if (
         !user ||
-        !(await bcrypt.compare(password, user.dataValues.password))
+        !user.password ||
+        !(await bcrypt.compare(password, user.password))
       ) {
         throw new BadRequestError(
           "Invalid email or password. Please try again"
@@ -67,14 +68,12 @@ export default {
       }
     }
 
-    const accessToken = jwt.sign(
-      { id: user.dataValues.id },
-      env.JWT_ACCESS_TOKEN_SECRET,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION }
-    );
+    const accessToken = jwt.sign({ id: user.id }, env.JWT_ACCESS_TOKEN_SECRET, {
+      expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
+    });
 
     const refreshToken = jwt.sign(
-      { id: user.dataValues.id },
+      { id: user.id },
       env.JWT_REFRESH_TOKEN_SECRET,
       {
         expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
@@ -132,14 +131,12 @@ export default {
       cloudinaryId,
     });
 
-    const accessToken = jwt.sign(
-      { id: user.dataValues.id },
-      env.JWT_ACCESS_TOKEN_SECRET,
-      { expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION }
-    );
+    const accessToken = jwt.sign({ id: user.id }, env.JWT_ACCESS_TOKEN_SECRET, {
+      expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
+    });
 
     const refreshToken = jwt.sign(
-      { id: user.dataValues.id },
+      { id: user.id },
       env.JWT_REFRESH_TOKEN_SECRET,
       {
         expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,

@@ -16,11 +16,11 @@ export interface UserModel extends Model<
   id: CreationOptional<string>;
   username: string;
   email: string;
-  password: CreationOptional<string>;
+  password: CreationOptional<string | null>;
   profileImg: string;
-  cloudinaryId: CreationOptional<string>;
-  googleId: CreationOptional<string>;
-  githubId: CreationOptional<string>;
+  cloudinaryId: CreationOptional<string | null>;
+  googleId: CreationOptional<string | null>;
+  githubId: CreationOptional<string | null>;
   createdAt: CreationOptional<Date>;
   updatedAt: CreationOptional<Date>;
 }
