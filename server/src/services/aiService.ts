@@ -6,13 +6,17 @@ import { AppError } from "../utils/errors.ts";
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 
 // Sends a prompt to Gemini and turns its errors into AppErrors the client can show
-const generate = async (prompt: string, task: "message" | "insights") => {
+const generate = async (
+  prompt: string,
+  task: "message" | "insights"
+): Promise<string> => {
+  let text: string | undefined;
   try {
     const response = await ai.models.generateContent({
       model: env.CURRENT_MODEL,
       contents: prompt,
     });
-    return response.text;
+    text = response.text;
   } catch (error) {
     if (error instanceof ApiError) {
       console.error("Gemini API Error:", error.status, error.message);
@@ -32,6 +36,12 @@ const generate = async (prompt: string, task: "message" | "insights") => {
     console.error(`Unexpected error generating ${task}:`, error);
     throw new AppError(`Failed to generate ${task}.`);
   }
+
+  if (!text) {
+    console.error(`Gemini returned no text for ${task}`);
+    throw new AppError(`Failed to generate ${task}.`);
+  }
+  return text;
 };
 
 export const generateLeadMessage = (lead: {
