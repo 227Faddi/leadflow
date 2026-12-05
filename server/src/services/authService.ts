@@ -6,7 +6,11 @@ import {
 import bcrypt from "bcrypt";
 import { env } from "../config/index.ts";
 import User from "../models/User.ts";
-import { BadRequestError, UnauthorizedError } from "../utils/errors.ts";
+import {
+  BadRequestError,
+  ConflictError,
+  UnauthorizedError,
+} from "../utils/errors.ts";
 import { hashPassword } from "../utils/password.ts";
 import { getSignInMethod } from "../utils/user.ts";
 import { uploadProfileImage } from "./imageService.ts";
@@ -34,7 +38,7 @@ export const signup = async (data: SignupInput, imagePath?: string) => {
   // Tell the user how the existing account signs in (password, Google or GitHub)
   const userExists = await User.findOne({ where: { email } });
   if (userExists) {
-    throw new BadRequestError(emailTakenMessages[getSignInMethod(userExists)]);
+    throw new ConflictError(emailTakenMessages[getSignInMethod(userExists)]);
   }
 
   let profileImg = env.AVATAR_DICEBEAR_URL + username;

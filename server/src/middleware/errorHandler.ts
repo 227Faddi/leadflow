@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import multer from "multer";
 import { env } from "../config/index.ts";
 import { AppError } from "../utils/errors.ts";
 
@@ -19,6 +20,11 @@ export const errorHandler = (
   // Errors we threw on purpose (BadRequestError, NotFoundError, ...)
   if (err instanceof AppError) {
     res.status(err.statusCode).json({ message: err.message });
+    return;
+  }
+
+  if (err instanceof multer.MulterError) {
+    res.status(400).json({ message: err.message });
     return;
   }
 

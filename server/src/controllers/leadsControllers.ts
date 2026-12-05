@@ -13,7 +13,7 @@ export default {
 
   addLead: async (req: Request, res: Response) => {
     await leadService.createLead(getUserId(req), req.body);
-    res.status(200).send({ message: "Lead added successfully" });
+    res.status(201).send({ message: "Lead added successfully" });
   },
 
   deleteLead: async (req: LeadIdRequest, res: Response) => {

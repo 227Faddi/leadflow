@@ -12,9 +12,13 @@ import {
 import { getUserId } from "../utils/user.ts";
 
 // Sends the access token in the body and the refresh token as a cookie
-const sendTokens = (res: Response, userId: string, message?: string) => {
+const sendTokens = (
+  res: Response,
+  userId: string,
+  { status = 200, message }: { status?: number; message?: string } = {}
+) => {
   setRefreshCookie(res, signRefreshToken(userId));
-  res.json({ accessToken: signAccessToken(userId), message });
+  res.status(status).json({ accessToken: signAccessToken(userId), message });
 };
 
 export default {
@@ -46,21 +50,15 @@ export default {
 
   signup: async (req: Request, res: Response) => {
     const user = await authService.signup(req.body, req.file?.path);
-    sendTokens(
-      res,
-      user.id,
-      `Welcome, ${user.username}! Your account has been created.`
-    );
+    sendTokens(res, user.id, {
+      status: 201,
+      message: `Welcome, ${user.username}! Your account has been created.`,
+    });
   },
 
-  logout: (req: Request, res: Response) => {
-    if (!req.cookies?.[REFRESH_COOKIE_NAME]) {
-      res.sendStatus(204);
-      return;
-    }
+  logout: (_req: Request, res: Response) => {
     clearRefreshCookie(res);
-
-    res.status(200).json({ message: "Cookie cleared" });
+    res.sendStatus(204);
   },
 
   socialCallback: (req: Request, res: Response) => {

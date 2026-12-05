@@ -9,6 +9,7 @@ import { errorHandler } from "./middleware/errorHandler.ts";
 import authRoutes from "./routes/authRoutes.ts";
 import leadsRoutes from "./routes/leadsRoutes.ts";
 import userRoutes from "./routes/userRoutes.ts";
+import { NotFoundError } from "./utils/errors.ts";
 
 const app = express();
 
@@ -35,6 +36,11 @@ app.use(express.json());
 app.use("/api/leads", leadsRoutes);
 app.use("/auth", authRoutes);
 app.use("/users", userRoutes);
+
+app.use(() => {
+  throw new NotFoundError("Route not found");
+});
+
 app.use(errorHandler);
 
 export default app;
