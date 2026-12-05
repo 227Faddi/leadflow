@@ -2,16 +2,16 @@ import bcrypt from "bcrypt";
 import type { Request, Response } from "express";
 import type { SignOptions } from "jsonwebtoken";
 import jwt from "jsonwebtoken";
-import { env } from "../config/index.js";
-import cloudinary from "../middleware/cloudinary.js";
-import User from "../models/User.js";
+import { env } from "../config/index.ts";
+import cloudinary from "../middleware/cloudinary.ts";
+import User from "../models/User.ts";
 import {
   BadRequestError,
   ForbiddenError,
   UnauthorizedError,
-} from "../utils/errors.js";
-import { isTokenPayload, REFRESH_COOKIE_OPTIONS } from "../utils/tokens.js";
-import { getUserId } from "../utils/user.js";
+} from "../utils/errors.ts";
+import { isTokenPayload, REFRESH_COOKIE_OPTIONS } from "../utils/tokens.ts";
+import { getUserId } from "../utils/user.ts";
 
 export default {
   refresh: async (req: Request, res: Response) => {

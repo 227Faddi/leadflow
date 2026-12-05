@@ -7,9 +7,9 @@ import type {
 import {
   DataTypes
 } from 'sequelize';
-import sequelize from '../config/database.js';
+import sequelize from '../config/database.ts';
 
-import type { UserModel } from './User.js';
+import type { UserModel } from './User.ts';
 
 export interface LeadModel
   extends Model<

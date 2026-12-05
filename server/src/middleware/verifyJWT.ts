@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
-import { env } from '../config/index.js';
-import { ForbiddenError, UnauthorizedError } from '../utils/errors.js';
-import { isTokenPayload } from '../utils/tokens.js';
+import { env } from '../config/index.ts';
+import { ForbiddenError, UnauthorizedError } from '../utils/errors.ts';
+import { isTokenPayload } from '../utils/tokens.ts';
 
 const verifyJWT = (req: Request, _res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;

@@ -3,13 +3,13 @@ import cors from "cors";
 import express from "express";
 import morgan from "morgan";
 import passport from "passport";
-import { synchronizeTables } from "./config/database.js";
-import { env } from "./config/index.js";
-import passportConfig from "./config/passport.js";
-import { errorHandler } from "./middleware/errorHandler.js";
-import authRoutes from "./routes/authRoutes.js";
-import leadsRoutes from "./routes/leadsRoutes.js";
-import userRoutes from "./routes/userRoutes.js";
+import { synchronizeTables } from "./config/database.ts";
+import { env } from "./config/index.ts";
+import passportConfig from "./config/passport.ts";
+import { errorHandler } from "./middleware/errorHandler.ts";
+import authRoutes from "./routes/authRoutes.ts";
+import leadsRoutes from "./routes/leadsRoutes.ts";
+import userRoutes from "./routes/userRoutes.ts";
 
 const app = express();
 

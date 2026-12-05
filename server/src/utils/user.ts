@@ -1,7 +1,7 @@
 import type { Request } from "express";
 import type { InferAttributes } from "sequelize";
-import type { UserModel } from "../models/User.js";
-import { UnauthorizedError } from "./errors.js";
+import type { UserModel } from "../models/User.ts";
+import { UnauthorizedError } from "./errors.ts";
 
 export const HIDDEN_USER_FIELDS: (keyof InferAttributes<UserModel>)[] = [
   "password",

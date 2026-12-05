@@ -1,11 +1,11 @@
 import { ApiError, GoogleGenAI } from "@google/genai";
 import type { Request, Response } from "express";
-import sequelize from "../config/database.js";
-import { env } from "../config/index.js";
-import Lead from "../models/Lead.js";
-import User from "../models/User.js";
-import { getUserId } from "../utils/user.js";
-import { AppError, BadRequestError, NotFoundError } from "../utils/errors.js";
+import sequelize from "../config/database.ts";
+import { env } from "../config/index.ts";
+import Lead from "../models/Lead.ts";
+import User from "../models/User.ts";
+import { getUserId } from "../utils/user.ts";
+import { AppError, BadRequestError, NotFoundError } from "../utils/errors.ts";
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 const CURRENT_MODEL = env.CURRENT_MODEL;

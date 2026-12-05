@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailSchema } from "./fields.js";
+import { emailSchema } from "./fields.ts";
 
 export const statuses = [
   "new",

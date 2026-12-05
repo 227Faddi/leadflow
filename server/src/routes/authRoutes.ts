@@ -1,10 +1,10 @@
 import express from "express";
 import passport from "passport";
 import { loginSchema, signupSchema } from "@leadflow/shared";
-import { env } from "../config/index.js";
-import authControllers from "../controllers/authControllers.js";
-import upload from "../middleware/multer.js";
-import { validate } from "../middleware/validate.js";
+import { env } from "../config/index.ts";
+import authControllers from "../controllers/authControllers.ts";
+import upload from "../middleware/multer.ts";
+import { validate } from "../middleware/validate.ts";
 
 const router = express.Router();
 

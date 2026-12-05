@@ -4,9 +4,9 @@ import {
   updateLeadStatusSchema,
 } from '@leadflow/shared';
 import express from 'express';
-import leadsControllers from '../controllers/leadsControllers.js';
-import { validate } from '../middleware/validate.js';
-import verifyJWT from '../middleware/verifyJWT.js';
+import leadsControllers from '../controllers/leadsControllers.ts';
+import { validate } from '../middleware/validate.ts';
+import verifyJWT from '../middleware/verifyJWT.ts';
 
 const router = express.Router();
 

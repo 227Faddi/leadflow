@@ -5,6 +5,7 @@
     "lib": ["es2023"],
     "module": "node16",
     "moduleResolution": "node16",
+    "rewriteRelativeImportExtensions": true,
     "esModuleInterop": true,
     "rootDir": "./src",
     "outDir": "./dist",

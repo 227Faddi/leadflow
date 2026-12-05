@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailSchema, usernameSchema } from "./fields.js";
+import { emailSchema, usernameSchema } from "./fields.ts";
 
 export const loginSchema = z.object({
   email: emailSchema,

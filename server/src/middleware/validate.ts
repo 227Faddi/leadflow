@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodType } from "zod";
-import { BadRequestError } from "../utils/errors.js";
+import { BadRequestError } from "../utils/errors.ts";
 
 // Checks req.body against a zod schema
 export const validate =

@@ -1,11 +1,11 @@
 import bcrypt from "bcrypt";
 import type { Request, Response } from "express";
-import { env } from "../config/index.js";
-import cloudinary from "../middleware/cloudinary.js";
-import User from "../models/User.js";
-import { BadRequestError, NotFoundError } from "../utils/errors.js";
-import { getUserId, HIDDEN_USER_FIELDS, toPublicUser } from "../utils/user.js";
-import { REFRESH_COOKIE_OPTIONS } from "../utils/tokens.js";
+import { env } from "../config/index.ts";
+import cloudinary from "../middleware/cloudinary.ts";
+import User from "../models/User.ts";
+import { BadRequestError, NotFoundError } from "../utils/errors.ts";
+import { getUserId, HIDDEN_USER_FIELDS, toPublicUser } from "../utils/user.ts";
+import { REFRESH_COOKIE_OPTIONS } from "../utils/tokens.ts";
 
 export default {
   getUser: async (req: Request, res: Response) => {

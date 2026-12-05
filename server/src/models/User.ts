@@ -6,8 +6,8 @@ import type {
 import {
   DataTypes
 } from "sequelize";
-import sequelize from "../config/database.js";
-import Lead from "./Lead.js";
+import sequelize from "../config/database.ts";
+import Lead from "./Lead.ts";
 
 export interface UserModel extends Model<
   InferAttributes<UserModel>,

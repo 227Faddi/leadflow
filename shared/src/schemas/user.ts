@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { usernameSchema } from "./fields.js";
+import { usernameSchema } from "./fields.ts";
 
 export const updateUserSchema = z.object({
   username: usernameSchema,

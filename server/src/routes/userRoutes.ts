@@ -1,9 +1,9 @@
 import { changePasswordSchema, updateUserSchema } from "@leadflow/shared";
 import express from "express";
-import userControllers from "../controllers/userControllers.js";
-import upload from "../middleware/multer.js";
-import { validate } from "../middleware/validate.js";
-import verifyJWT from "../middleware/verifyJWT.js";
+import userControllers from "../controllers/userControllers.ts";
+import upload from "../middleware/multer.ts";
+import { validate } from "../middleware/validate.ts";
+import verifyJWT from "../middleware/verifyJWT.ts";
 
 const router = express.Router();
 

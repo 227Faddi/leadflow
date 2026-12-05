@@ -1,5 +1,5 @@
 import { Sequelize } from "sequelize";
-import { env } from "./index.js";
+import { env } from "./index.ts";
 import pg from "pg";
 
 const sequelize = new Sequelize(env.DB_STRING, {

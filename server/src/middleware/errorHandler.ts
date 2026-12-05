@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import { env } from "../config/index.js";
-import { AppError } from "../utils/errors.js";
+import { env } from "../config/index.ts";
+import { AppError } from "../utils/errors.ts";
 
 // Global error handler: must be registered after all routes and keep all 4 parameters,
 // that's how Express recognizes an error-handling middleware.
