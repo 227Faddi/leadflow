@@ -4,8 +4,8 @@ import { env } from "../config/index.ts";
 import cloudinary from "../middleware/cloudinary.ts";
 import User from "../models/User.ts";
 import { BadRequestError, NotFoundError } from "../utils/errors.ts";
+import { clearRefreshCookie } from "../utils/tokens.ts";
 import { getUserId, HIDDEN_USER_FIELDS, toPublicUser } from "../utils/user.ts";
-import { REFRESH_COOKIE_OPTIONS } from "../utils/tokens.ts";
 
 export default {
   getUser: async (req: Request, res: Response) => {
@@ -116,7 +116,7 @@ export default {
       await cloudinary.uploader.destroy(user.cloudinaryId);
     }
 
-    res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
+    clearRefreshCookie(res);
 
     res.status(200).json({ message: "User deleted successfully" });
   },

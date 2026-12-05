@@ -6,48 +6,46 @@ import { env } from "../config/index.ts";
 import cloudinary from "../middleware/cloudinary.ts";
 import User from "../models/User.ts";
 import {
+  signAccessToken,
+  signRefreshToken,
+  verifyRefreshToken,
+} from "../services/tokenService.ts";
+import {
   BadRequestError,
   ForbiddenError,
   UnauthorizedError,
 } from "../utils/errors.ts";
-import { isTokenPayload, REFRESH_COOKIE_OPTIONS } from "../utils/tokens.ts";
+import {
+  clearRefreshCookie,
+  REFRESH_COOKIE_NAME,
+  setRefreshCookie,
+} from "../utils/tokens.ts";
 import { getSignInMethod, getUserId } from "../utils/user.ts";
 
 export default {
   refresh: async (req: Request, res: Response) => {
-    const refreshToken = req.cookies?.jwt;
+    const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
     if (!refreshToken) {
       throw new UnauthorizedError();
     }
 
-    // jwt.verify without a callback returns the payload or throws
-    let payload;
+    let userId;
     try {
-      payload = jwt.verify(refreshToken, env.JWT_REFRESH_TOKEN_SECRET);
+      userId = verifyRefreshToken(refreshToken);
     } catch (err) {
       if (err instanceof jwt.TokenExpiredError) {
-        res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
+        clearRefreshCookie(res);
         throw new UnauthorizedError("Refresh token expired");
       }
       throw new ForbiddenError();
     }
 
-    if (!isTokenPayload(payload)) {
-      throw new ForbiddenError();
-    }
-
-    const foundUser = await User.findOne({ where: { id: payload.id } });
+    const foundUser = await User.findOne({ where: { id: userId } });
     if (!foundUser) {
       throw new UnauthorizedError();
     }
 
-    const accessToken = jwt.sign(
-      { id: foundUser.id },
-      env.JWT_ACCESS_TOKEN_SECRET,
-      {
-        expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
-      }
-    );
+    const accessToken = signAccessToken(foundUser.id);
 
     res.json({ accessToken });
   },
@@ -69,23 +67,8 @@ export default {
       }
     }
 
-    const accessToken = jwt.sign({ id: user.id }, env.JWT_ACCESS_TOKEN_SECRET, {
-      expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
-    });
-
-    const refreshToken = jwt.sign(
-      { id: user.id },
-      env.JWT_REFRESH_TOKEN_SECRET,
-      {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
-      }
-    );
-
-    // Create secure cookie with refresh token
-    res.cookie("jwt", refreshToken, {
-      ...REFRESH_COOKIE_OPTIONS,
-      maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
-    });
+    const accessToken = signAccessToken(user.id);
+    setRefreshCookie(res, signRefreshToken(user.id));
 
     res.json({ accessToken });
   },
@@ -126,23 +109,8 @@ export default {
       cloudinaryId,
     });
 
-    const accessToken = jwt.sign({ id: user.id }, env.JWT_ACCESS_TOKEN_SECRET, {
-      expiresIn: env.JWT_ACCESS_TOKEN_EXPIRATION,
-    });
-
-    const refreshToken = jwt.sign(
-      { id: user.id },
-      env.JWT_REFRESH_TOKEN_SECRET,
-      {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
-      }
-    );
-
-    // Create secure cookie with refresh token
-    res.cookie("jwt", refreshToken, {
-      ...REFRESH_COOKIE_OPTIONS,
-      maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
-    });
+    const accessToken = signAccessToken(user.id);
+    setRefreshCookie(res, signRefreshToken(user.id));
 
     res.json({
       accessToken,
@@ -151,30 +119,17 @@ export default {
   },
 
   logout: (req: Request, res: Response) => {
-    const cookies = req.cookies;
-
-    if (!cookies?.jwt) {
+    if (!req.cookies?.[REFRESH_COOKIE_NAME]) {
       res.sendStatus(204);
       return;
     }
-    res.clearCookie("jwt", REFRESH_COOKIE_OPTIONS);
+    clearRefreshCookie(res);
 
     res.status(200).json({ message: "Cookie cleared" });
   },
 
   socialCallback: (req: Request, res: Response) => {
-    const refreshToken = jwt.sign(
-      { id: getUserId(req) },
-      env.JWT_REFRESH_TOKEN_SECRET,
-      {
-        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRATION,
-      }
-    );
-
-    res.cookie("jwt", refreshToken, {
-      ...REFRESH_COOKIE_OPTIONS,
-      maxAge: env.JWT_REFRESH_TOKEN_MAX_AGE,
-    });
+    setRefreshCookie(res, signRefreshToken(getUserId(req)));
 
     res.redirect(env.CLIENT_URL + "/dashboard");
   },

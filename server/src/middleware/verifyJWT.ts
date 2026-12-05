@@ -1,30 +1,20 @@
-import type { NextFunction, Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
-import { env } from '../config/index.ts';
-import { ForbiddenError, UnauthorizedError } from '../utils/errors.ts';
-import { isTokenPayload } from '../utils/tokens.ts';
+import type { NextFunction, Request, Response } from "express";
+import { verifyAccessToken } from "../services/tokenService.ts";
+import { ForbiddenError, UnauthorizedError } from "../utils/errors.ts";
 
 const verifyJWT = (req: Request, _res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
-  if (!authHeader?.startsWith('Bearer ')) {
+  if (!authHeader?.startsWith("Bearer ")) {
     throw new UnauthorizedError();
   }
 
-  const token = authHeader.split(' ')[1];
+  const token = authHeader.split(" ")[1];
 
-  // jwt.verify without a callback returns the payload or throws
-  let payload;
   try {
-    payload = jwt.verify(token, env.JWT_ACCESS_TOKEN_SECRET);
+    req.user = { id: verifyAccessToken(token) };
   } catch {
     throw new ForbiddenError();
   }
-
-  if (!isTokenPayload(payload)) {
-    throw new ForbiddenError();
-  }
-
-  req.user = { id: payload.id };
   next();
 };
 
