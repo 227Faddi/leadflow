@@ -53,7 +53,6 @@ Create a .env file in the root directory of your project and fill in the followi
 
 ```
 VITE_SERVER_URL=your_server_url
-VITE_GUEST_EMAIL=your_guest_email
 ```
 
 - Server

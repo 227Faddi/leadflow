@@ -10,6 +10,7 @@ import User from "../models/User.ts";
 import {
   BadRequestError,
   ConflictError,
+  NotFoundError,
   UnauthorizedError,
 } from "../utils/errors.ts";
 import { hashPassword } from "../utils/password.ts";
@@ -20,9 +21,6 @@ import { signAccessToken, verifyRefreshToken } from "./tokenService.ts";
 // Returns the id of the user the credentials belong to.
 export const login = async ({ email, password }: LoginInput) => {
   const user = await User.findOne({ where: { email } });
-  if (user?.id === GUEST_USER_ID) {
-    return user.id;
-  }
   if (
     !user ||
     !user.password ||
@@ -31,6 +29,15 @@ export const login = async ({ email, password }: LoginInput) => {
     throw new BadRequestError("Invalid email or password. Please try again");
   }
   return user.id;
+};
+
+// Anyone can sign in to the shared guest account from "Try as Guest", without a password
+export const loginAsGuest = async () => {
+  const guest = await User.findByPk(GUEST_USER_ID, { attributes: ["id"] });
+  if (!guest) {
+    throw new NotFoundError("The guest account is not available");
+  }
+  return guest.id;
 };
 
 export const signup = async (data: SignupInput, imagePath?: string) => {

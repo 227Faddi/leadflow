@@ -48,6 +48,13 @@ export default {
     sendTokens(res, userId);
   },
 
+  loginAsGuest: async (_req: Request, res: Response) => {
+    const userId = await authService.loginAsGuest();
+    sendTokens(res, userId, {
+      message: "Welcome! You're exploring LeadFlow as a guest.",
+    });
+  },
+
   signup: async (req: Request, res: Response) => {
     const user = await authService.signup(req.body, req.file?.path);
     sendTokens(res, user.id, {

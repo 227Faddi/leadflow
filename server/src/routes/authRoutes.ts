@@ -10,6 +10,7 @@ const router = express.Router();
 
 router.get("/refresh", authControllers.refresh);
 router.post("/login", validate(loginSchema), authControllers.login);
+router.post("/guest", authControllers.loginAsGuest);
 router.post("/logout", authControllers.logout);
 router.post(
   "/signup",

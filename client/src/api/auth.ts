@@ -29,6 +29,14 @@ export const postLogin = async (
   return response.data;
 };
 
+export const postGuestLogin = async (): Promise<{
+  accessToken: Token;
+  message?: string;
+}> => {
+  const response = await axiosInstance.post("/auth/guest");
+  return response.data;
+};
+
 export const postLogout = async (): Promise<void> => {
   await axiosInstance.post("/auth/logout");
 };
