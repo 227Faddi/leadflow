@@ -37,16 +37,6 @@ export default {
       throw new BadRequestError("Sorry you can not modify this profile");
     }
 
-    // Check values before uploading anything (keeping your own username is fine)
-    if (username && username !== user.username) {
-      const usernameTaken = await User.findOne({ where: { username } });
-      if (usernameTaken) {
-        throw new BadRequestError(
-          "Username already taken. Please choose another one"
-        );
-      }
-    }
-
     if (profileImg) {
       // Change image in cloudinary
       const customName = `profile_picture_${username}_${Date.now()}`;

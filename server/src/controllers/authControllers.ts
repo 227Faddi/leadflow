@@ -100,13 +100,6 @@ export default {
       );
     }
 
-    const usernameTaken = await User.findOne({ where: { username } });
-    if (usernameTaken) {
-      throw new BadRequestError(
-        "Username already taken. Please choose another one"
-      );
-    }
-
     // Profile Image
     let profileImgUrl = env.AVATAR_DICEBEAR_URL + username;
     let cloudinaryId: string | undefined;
