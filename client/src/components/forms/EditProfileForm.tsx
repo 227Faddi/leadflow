@@ -4,7 +4,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { useEditProfile, useUser } from "../../states/user";
 import { EditProfile } from "../../types";
-import { editProfileSchema } from "../../utils/formValidation";
+import { editProfileFormSchema } from "../../utils/formValidation";
 
 const EditProfileForm = () => {
   const { user } = useUser();
@@ -13,7 +13,7 @@ const EditProfileForm = () => {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver: zodResolver(editProfileSchema),
+    resolver: zodResolver(editProfileFormSchema),
     defaultValues: { username: user?.username },
   });
 

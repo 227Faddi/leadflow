@@ -6,7 +6,7 @@ import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router-dom";
 import { useSignup } from "../../states/auth";
 import { SignupFormData } from "../../types";
-import { signupSchema } from "../../utils/formValidation";
+import { signupFormSchema } from "../../utils/formValidation";
 import { SocialButton } from "../ui/Button";
 
 const SignupForm = () => {
@@ -14,7 +14,7 @@ const SignupForm = () => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(signupSchema) });
+  } = useForm({ resolver: zodResolver(signupFormSchema) });
 
   const { signup } = useSignup();
 

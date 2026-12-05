@@ -1,4 +1,5 @@
-import { ChangePassword, User } from "../types";
+import type { ChangePasswordInput } from "@leadflow/shared";
+import { User } from "../types";
 import { axiosInstance } from "./axios";
 
 export const getUser = async (): Promise<User> => {
@@ -11,7 +12,7 @@ export const deleteUser = async (): Promise<void> => {
 };
 
 export const changePassword = async (
-  formData: ChangePassword
+  formData: ChangePasswordInput
 ): Promise<void> => {
   await axiosInstance.put(`/users/me/password`, formData);
 };

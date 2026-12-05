@@ -1,5 +1,6 @@
 import { axiosInstance } from "../api/axios";
-import { IndustryChart, Lead, LeadForm, StatusChart } from "../types";
+import type { CreateLeadInput, UpdateLeadInput } from "@leadflow/shared";
+import { IndustryChart, Lead, StatusChart } from "../types";
 
 export const fetchLeads = async (): Promise<Lead[]> => {
   const { data } = await axiosInstance.get(`/api/leads`);
@@ -21,7 +22,7 @@ export const getStatusCount = async (): Promise<StatusChart[]> => {
   return data;
 };
 
-export const addLead = async (formData: LeadForm): Promise<void> => {
+export const addLead = async (formData: CreateLeadInput): Promise<void> => {
   await axiosInstance.post(`/api/leads`, formData);
 };
 
@@ -48,7 +49,7 @@ export const editLead = async ({
   formData,
 }: {
   id: Lead["id"];
-  formData: LeadForm;
+  formData: UpdateLeadInput;
 }): Promise<void> => {
   await axiosInstance.put(`/api/leads/${id}`, formData);
 };

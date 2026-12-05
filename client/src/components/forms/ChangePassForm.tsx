@@ -1,21 +1,25 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  type ChangePasswordInput,
+  changePasswordSchema,
+} from "@leadflow/shared";
 import { motion } from "motion/react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { useChangePassword } from "../../states/user";
-import { ChangePassword } from "../../types";
-import { changePasswordSchema } from "../../utils/formValidation";
 
 const ChangePassForm = () => {
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<ChangePassword>({ resolver: zodResolver(changePasswordSchema) });
+  } = useForm<ChangePasswordInput>({
+    resolver: zodResolver(changePasswordSchema),
+  });
 
   const changePassword = useChangePassword();
 
-  const onSubmit: SubmitHandler<ChangePassword> = async (formData) => {
+  const onSubmit: SubmitHandler<ChangePasswordInput> = async (formData) => {
     await changePassword(formData);
   };
 

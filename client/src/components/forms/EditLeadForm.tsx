@@ -1,12 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  type CreateLeadInput,
+  createLeadSchema,
+  industries,
+} from "@leadflow/shared";
 import { motion } from "motion/react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { LuChevronsUpDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import { useEditLead } from "../../states/lead";
-import { Lead, LeadForm } from "../../types";
+import { Lead } from "../../types";
 import { firstLetterUpperCase } from "../../utils";
-import { industries, leadSchema } from "../../utils/formValidation";
 
 type Props = {
   lead: Lead;
@@ -19,14 +23,14 @@ const EditLeadForm = ({ lead }: Props) => {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<LeadForm>({
-    resolver: zodResolver(leadSchema),
+  } = useForm<CreateLeadInput>({
+    resolver: zodResolver(createLeadSchema),
     values: lead,
   });
 
   const editLead = useEditLead(id);
 
-  const onSubmit: SubmitHandler<LeadForm> = async (formData) => {
+  const onSubmit: SubmitHandler<CreateLeadInput> = async (formData) => {
     await editLead({ id, formData });
   };
 
