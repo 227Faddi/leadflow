@@ -2,7 +2,7 @@ import toast from "react-hot-toast";
 import { LuMail } from "react-icons/lu";
 import Swal from "sweetalert2";
 import { axiosInstance } from "../../api/axios";
-import { AxiosError } from "axios";
+import type { AxiosError } from "axios";
 
 type Props = {
   id: string;

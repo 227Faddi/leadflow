@@ -1,7 +1,7 @@
 import { FaChartPie, FaUserPlus } from "react-icons/fa";
 import { FaChartColumn } from "react-icons/fa6";
 import { IoIosContacts, IoMdSettings } from "react-icons/io";
-import { LuBotMessageSquare, LuMoonStar, LuSun } from "react-icons/lu";
+import { LuMoonStar, LuSun } from "react-icons/lu";
 import { MdLogout } from "react-icons/md";
 import { NavLink } from "react-router-dom";
 import useDarkMode from "../hooks/useDarkMode";
@@ -17,7 +17,6 @@ const navItems = [
   { to: "/dashboard", icon: FaChartPie, label: "Dashboard" },
   { to: "/add", icon: FaUserPlus, label: "New Lead" },
   { to: "/analytics", icon: FaChartColumn, label: "Analytics" },
-  { to: "/lead-agent", icon: LuBotMessageSquare, label: "Lead Agent" },
   { to: "/settings", icon: IoMdSettings, label: "Settings" },
 ];
 

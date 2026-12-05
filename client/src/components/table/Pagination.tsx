@@ -1,4 +1,4 @@
-import { Table } from "@tanstack/react-table";
+import type { Table } from "@tanstack/react-table";
 import {
   FaAngleLeft,
   FaAngleRight,
@@ -6,7 +6,7 @@ import {
   FaAnglesRight,
 } from "react-icons/fa6";
 import { LuChevronsUpDown } from "react-icons/lu";
-import { Lead } from "../../types/index";
+import type { Lead } from "../../types/index";
 
 const Pagination = ({ table }: { table: Table<Lead> }) => {
   return (

@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 const clientUrl = import.meta.env.VITE_SERVER_URL;
 

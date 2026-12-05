@@ -2,7 +2,7 @@ import { IoIosContacts } from "react-icons/io";
 import { LuMoonStar, LuSun } from "react-icons/lu";
 import { useLocation } from "react-router-dom";
 import useDarkMode from "../hooks/useDarkMode";
-import { useLogin } from "../states/auth";
+import { useGuestLogin } from "../states/auth";
 import { LinkButton } from "./ui/Button";
 import ToolTip from "./ui/ToolTip";
 
@@ -10,15 +10,7 @@ const Header = () => {
   const location = useLocation();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
 
-  const guest = {
-    email: import.meta.env.VITE_GUEST_EMAIL,
-    password: import.meta.env.VITE_GUEST_PASSWORD,
-  };
-
-  const { login, isPending } = useLogin();
-  const handleGuestLogin = async () => {
-    await login(guest);
-  };
+  const { loginAsGuest, isPending } = useGuestLogin();
 
   return (
     <header className="flex flex-col sm:flex-row gap-8 justify-around items-center py-10">
@@ -32,7 +24,7 @@ const Header = () => {
       <div className="flex items-center justify-center gap-8">
         {location.pathname === "/signup" || location.pathname === "/login" ? (
           <button
-            onClick={handleGuestLogin}
+            onClick={() => loginAsGuest()}
             disabled={isPending}
             className="text-white bg-gradient-to-r from-blue-500 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 shadow-lg shadow-blue-500/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
           >

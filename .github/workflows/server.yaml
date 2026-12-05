@@ -10,9 +10,19 @@ on:
       - main
     paths:
       - "server/**"
+      - "shared/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.base.json"
+      - ".github/workflows/server.yaml"
   pull_request:
     paths:
       - "server/**"
+      - "shared/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.base.json"
+      - ".github/workflows/server.yaml"
 
 jobs:
   CI:
@@ -21,24 +31,22 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
+          cache: npm
 
       - name: Install dependencies
-        working-directory: ./server
-        run: npm ci
+        run: npm ci -w @leadflow/server
 
       - name: Run ESLint
-        working-directory: ./server
-        run: npm run lint
+        run: npm run lint -w @leadflow/server
 
       - name: Build Project
-        working-directory: ./server
-        run: npm run build
+        run: npm run build -w @leadflow/server
 
   deploy:
     needs: CI
@@ -46,20 +54,19 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 26
+          cache: npm
 
       - name: Install dependencies
-        working-directory: ./server
-        run: npm ci
+        run: npm ci -w @leadflow/server
 
       - name: Build project
-        working-directory: ./server
-        run: npm run build
+        run: npm run build -w @leadflow/server
 
       - name: Deploy to Vercel
         working-directory: ./server

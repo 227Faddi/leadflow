@@ -5,19 +5,11 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import HomePageInfo from "../components/HomePageInfo";
 import { SocialButton } from "../components/ui/Button";
-import { useLogin } from "../states/auth";
+import { useGuestLogin } from "../states/auth";
 
 const HomePage = () => {
-  const guest = {
-    email: import.meta.env.VITE_GUEST_EMAIL,
-    password: "",
-  };
+  const { loginAsGuest, isPending } = useGuestLogin();
 
-  const { login, isPending } = useLogin();
-
-  const handleGuestLogin = async () => {
-    await login(guest);
-  };
   return (
     <div>
       <Header />
@@ -40,7 +32,7 @@ const HomePage = () => {
           </motion.div>
           <div className="flex flex-col justify-center items-center space-y-2">
             <button
-              onClick={handleGuestLogin}
+              onClick={() => loginAsGuest()}
               disabled={isPending}
               className="text-white bg-gradient-to-r from-blue-500 to-green-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 shadow-lg shadow-blue-500/50 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
             >

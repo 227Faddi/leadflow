@@ -1,23 +1,15 @@
-import { z } from "zod";
-import {
-  changePasswordSchema,
-  editProfileSchema,
-  leadSchema,
-  loginSchema,
-  signupSchema,
+import type { CreateLeadInput, Status } from "@leadflow/shared";
+import type { z } from "zod";
+import type {
+  editProfileFormSchema,
+  signupFormSchema,
 } from "../utils/formValidation";
 
 export type Token = string | undefined;
 
-export type LeadForm = z.infer<typeof leadSchema>;
+export type SignupFormData = z.output<typeof signupFormSchema>;
 
-export type SignupFormData = z.infer<typeof signupSchema>;
-
-export type LoginFormData = z.infer<typeof loginSchema>;
-
-export type ChangePassword = z.infer<typeof changePasswordSchema>;
-
-export type EditProfile = z.infer<typeof editProfileSchema>;
+export type EditProfile = z.output<typeof editProfileFormSchema>;
 
 export type IndustryChart = {
   industry: string;
@@ -34,39 +26,9 @@ export type User = {
   username: string;
   email: string;
   profileImg: string;
-  cloudinaryId: string;
 };
 
-export type Lead = {
+export type Lead = CreateLeadInput & {
   id: string;
-  name: string;
-  email: string;
-  industry: Industry;
-  phone: string;
-  location: string;
   status: Status;
 };
-
-type Status =
-  | "new"
-  | "contacted"
-  | "negotiating"
-  | "converted"
-  | "disqualified";
-
-type Industry =
-  | "other"
-  | "technology"
-  | "healthcare"
-  | "finance"
-  | "retail"
-  | "hospitality"
-  | "food&Beverage"
-  | "education"
-  | "construction"
-  | "transportation"
-  | "realEstate"
-  | "manufacturing"
-  | "professional"
-  | "fitness"
-  | "automotive";

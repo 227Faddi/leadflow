@@ -4,7 +4,7 @@ import ChangePassForm from "../components/forms/ChangePassForm";
 import EditProfileForm from "../components/forms/EditProfileForm";
 import ConfirmWithTextModal from "../components/modals/ConfirmWithTextModal";
 import { useDeleteAllLeads } from "../states/lead";
-import { useDeleteUser, useUser } from "../states/user";
+import { useDeleteUser, useIsGuest } from "../states/user";
 
 const SettingsPage = () => {
   const deleteUser = useDeleteUser();
@@ -16,12 +16,7 @@ const SettingsPage = () => {
   const isEditProfile = params.has("edit-profile");
   const isChangePassword = params.has("change-password");
 
-  const { user } = useUser();
-
-  let isGuest = false;
-  if (user?.id === import.meta.env.VITE_GUEST_ID) {
-    isGuest = true;
-  }
+  const isGuest = useIsGuest();
 
   return (
     <div className="h-full container px-6 py-8 mx-auto">

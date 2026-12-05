@@ -1,9 +1,10 @@
+import { GUEST_USER_ID } from "@leadflow/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import handleError from "../api/handleError";
 import { changePassword, deleteUser, editProfile, getUser } from "../api/user";
-import { User } from "../types";
+import type { User } from "../types";
 import { useToken } from "./auth";
 
 export const userKeys = {
@@ -19,6 +20,18 @@ export const useUser = () => {
   return { user, setUser };
 };
 
+// Subscribes to the cached user, so it updates once the user has loaded.
+// staleTime: Infinity reuses the cached user instead of fetching it again.
+export const useIsGuest = () => {
+  const { data: isGuest = false } = useQuery({
+    queryKey: userKeys.user,
+    queryFn: getUser,
+    staleTime: Infinity,
+    select: (user: User) => user.id === GUEST_USER_ID,
+  });
+  return isGuest;
+};
+
 export const useGetUser = () => {
   const {
     data: user,
@@ -32,6 +45,7 @@ export const useGetUser = () => {
 };
 
 export const useDeleteUser = () => {
+  const isGuest = useIsGuest();
   const { setToken } = useToken();
   const navigate = useNavigate();
 
@@ -42,13 +56,14 @@ export const useDeleteUser = () => {
       setToken(undefined);
       navigate("/");
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;
 };
 
 export const useChangePassword = () => {
+  const isGuest = useIsGuest();
   const navigate = useNavigate();
 
   const { mutateAsync } = useMutation({
@@ -57,13 +72,14 @@ export const useChangePassword = () => {
       toast.success("Password changed successfully.");
       navigate("/settings");
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;
 };
 
 export const useEditProfile = () => {
+  const isGuest = useIsGuest();
   const { setUser } = useUser();
   const navigate = useNavigate();
 
@@ -74,7 +90,7 @@ export const useEditProfile = () => {
       toast.success("Profile edited successfully.");
       navigate("/settings");
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;

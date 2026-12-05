@@ -53,8 +53,6 @@ Create a .env file in the root directory of your project and fill in the followi
 
 ```
 VITE_SERVER_URL=your_server_url
-VITE_GUEST_EMAIL=your_guest_email
-VITE_GUEST_ID=your_guest_id
 ```
 
 - Server
@@ -97,9 +95,6 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
 # Avatar Service
 AVATAR_DICEBEAR_URL=your_avatar_dicebear_url
-
-# Guest Profile
-GUEST_ID=your_guest_id
 
 # JWT Authentication
 JWT_ACCESS_TOKEN_SECRET=your_access_token_secret

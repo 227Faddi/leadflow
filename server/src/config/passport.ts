@@ -1,8 +1,10 @@
-import { PassportStatic } from "passport";
-import { Strategy as GitHubStrategy, Profile } from "passport-github2";
+import type { PassportStatic } from "passport";
+import type { Profile } from "passport-github2";
+import { Strategy as GitHubStrategy } from "passport-github2";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
-import User from "../models/User.js";
-import { env } from "./index.js";
+import User from "../models/User.ts";
+import { getSignInMethod } from "../utils/user.ts";
+import { env } from "./index.ts";
 
 const passportConfig = (passport: PassportStatic) => {
   passport.use(
@@ -12,9 +14,9 @@ const passportConfig = (passport: PassportStatic) => {
         clientSecret: env.GOOGLE_CLIENT_SECRET,
         callbackURL: env.GOOGLE_CALLBACK_URL,
       },
-      async (accessToken, refreshToken, profile, done) => {
+      async (_accessToken, _refreshToken, profile, done) => {
         const id = profile.id as string;
-        const email = profile?.emails?.[0].value as string;
+        const email = (profile?.emails?.[0].value as string).toLowerCase();
         const username = profile.name?.givenName as string;
         const profileImg =
           (profile?.photos?.[0]?.value as string) ??
@@ -33,12 +35,23 @@ const passportConfig = (passport: PassportStatic) => {
           });
           if (userExists) {
             done(null, userExists);
-          } else {
-            await User.create(user);
-            done(null, user);
+            return;
           }
+
+          // The email belongs to an account created another way: don't
+          // link them, tell the user how that account signs in instead
+          const emailOwner = await User.findOne({ where: { email } });
+          if (emailOwner) {
+            done(null, false, {
+              message: `email_taken_${getSignInMethod(emailOwner)}`,
+            });
+            return;
+          }
+
+          const newUser = await User.create(user);
+          done(null, newUser);
         } catch (err) {
-          console.error(err);
+          done(err);
         }
       }
     )
@@ -52,16 +65,17 @@ const passportConfig = (passport: PassportStatic) => {
         callbackURL: env.GITHUB_CALLBACK_URL,
       },
       async (
-        accessToken: string,
-        refreshToken: string,
+        _accessToken: string,
+        _refreshToken: string,
         profile: Profile,
-        done: (err: unknown, user?: unknown) => void
+        done: (err: unknown, user?: unknown, info?: { message: string }) => void
       ) => {
         const id = profile.id as string;
         const username = profile.username as string;
-        const email =
+        const email = (
           profile.emails?.[0].value ??
-          ((id + username + "@users.noreply.github.com") as string);
+          ((id + username + "@users.noreply.github.com") as string)
+        ).toLowerCase();
         const profileImg =
           (profile?.photos?.[0]?.value as string) ??
           ((env.AVATAR_DICEBEAR_URL + username) as string);
@@ -79,12 +93,23 @@ const passportConfig = (passport: PassportStatic) => {
           });
           if (userExists) {
             done(null, userExists);
-          } else {
-            await User.create(user);
-            done(null, user);
+            return;
           }
+
+          // The email belongs to an account created another way: don't
+          // link them, tell the user how that account signs in instead
+          const emailOwner = await User.findOne({ where: { email } });
+          if (emailOwner) {
+            done(null, false, {
+              message: `email_taken_${getSignInMethod(emailOwner)}`,
+            });
+            return;
+          }
+
+          const newUser = await User.create(user);
+          done(null, newUser);
         } catch (err) {
-          console.error(err);
+          done(err);
         }
       }
     )

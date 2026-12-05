@@ -3,7 +3,7 @@ import EditLeadForm from "../components/forms/EditLeadForm";
 import ErrorMessage from "../components/ui/ErrorMessage";
 import Spinner from "../components/ui/Spinner";
 import { useGetLead } from "../states/lead";
-import { Lead } from "../types";
+import type { Lead } from "../types";
 
 const EditLeadPage = () => {
   const { id } = useParams<{ id: Lead["id"] }>();

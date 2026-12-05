@@ -1,49 +1,28 @@
-import {
-  DataTypes,
+import { type Industry, type Status, statuses } from '@leadflow/shared';
+import type {
+  CreationOptional,
   InferAttributes,
   InferCreationAttributes,
-  Model,
+  Model} from 'sequelize';
+import {
+  DataTypes
 } from 'sequelize';
-import sequelize from '../config/database.js';
+import sequelize from '../config/database.ts';
 
-import { UserModel } from './User.js';
-
-type Industry =
-  | 'other'
-  | 'technology'
-  | 'healthcare'
-  | 'finance'
-  | 'retail'
-  | 'hospitality'
-  | 'food&Beverage'
-  | 'education'
-  | 'construction'
-  | 'transportation'
-  | 'realEstate'
-  | 'manufacturing'
-  | 'professional'
-  | 'fitness'
-  | 'automotive';
-
-type Status =
-  | 'new'
-  | 'contacted'
-  | 'negotiating'
-  | 'converted'
-  | 'disqualified';
+import type { UserModel } from './User.ts';
 
 export interface LeadModel
   extends Model<
     InferAttributes<LeadModel>,
     InferCreationAttributes<LeadModel>
   > {
-  id: string;
+  id: CreationOptional<string>;
   name: string;
   email: string;
   industry: Industry;
   phone: string;
   location: string;
-  status: Status;
+  status: CreationOptional<Status>;
   userId: UserModel['id'];
 }
 
@@ -76,13 +55,7 @@ const Lead = sequelize.define<LeadModel>(
       allowNull: false,
     },
     status: {
-      type: DataTypes.ENUM(
-        'new',
-        'contacted',
-        'negotiating',
-        'converted',
-        'disqualified'
-      ),
+      type: DataTypes.ENUM(...statuses),
       defaultValue: 'new',
       allowNull: false,
     },

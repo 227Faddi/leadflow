@@ -1,15 +1,23 @@
 import express from "express";
 import passport from "passport";
-import { env } from "../config/index.js";
-import authControllers from "../controllers/authControllers.js";
-import upload from "../middleware/multer.js";
+import { loginSchema, signupSchema } from "@leadflow/shared";
+import authControllers from "../controllers/authControllers.ts";
+import upload from "../middleware/multer.ts";
+import { oauthCallback } from "../middleware/oauthCallback.ts";
+import { validate } from "../middleware/validate.ts";
 
 const router = express.Router();
 
 router.get("/refresh", authControllers.refresh);
-router.post("/login", authControllers.login);
+router.post("/login", validate(loginSchema), authControllers.login);
+router.post("/guest", authControllers.loginAsGuest);
 router.post("/logout", authControllers.logout);
-router.post("/signup", upload.single("profileImg"), authControllers.signup);
+router.post(
+  "/signup",
+  upload.single("profileImg"),
+  validate(signupSchema),
+  authControllers.signup
+);
 
 router.get(
   "/google",
@@ -18,10 +26,7 @@ router.get(
 
 router.get(
   "/google/callback",
-  passport.authenticate("google", {
-    session: false,
-    failureRedirect: env.CLIENT_URL,
-  }),
+  oauthCallback("google"),
   authControllers.socialCallback
 );
 
@@ -32,10 +37,7 @@ router.get(
 
 router.get(
   "/github/callback",
-  passport.authenticate("github", {
-    session: false,
-    failureRedirect: env.CLIENT_URL,
-  }),
+  oauthCallback("github"),
   authControllers.socialCallback
 );
 

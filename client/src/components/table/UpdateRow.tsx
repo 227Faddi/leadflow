@@ -1,10 +1,10 @@
+import { statuses } from "@leadflow/shared";
 import { useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { LuChevronsUpDown } from "react-icons/lu";
 import { useUpdateStatus } from "../../states/lead";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 import { firstLetterUpperCase } from "../../utils";
-import { statuses } from "../../utils/formValidation";
 
 type Props = {
   currentStatus: Lead["status"];

@@ -1,26 +1,28 @@
-import {
+import type {
   CreationOptional,
-  DataTypes,
   InferAttributes,
   InferCreationAttributes,
-  Model,
+  Model} from "sequelize";
+import {
+  DataTypes
 } from "sequelize";
-import sequelize from "../config/database.js";
-import Lead from "./Lead.js";
+import sequelize from "../config/database.ts";
+import Lead from "./Lead.ts";
 
-export interface UserModel
-  extends Model<
-    InferAttributes<UserModel>,
-    InferCreationAttributes<UserModel>
-  > {
+export interface UserModel extends Model<
+  InferAttributes<UserModel>,
+  InferCreationAttributes<UserModel>
+> {
   id: CreationOptional<string>;
   username: string;
   email: string;
-  password: CreationOptional<string>;
+  password: CreationOptional<string | null>;
   profileImg: string;
-  cloudinaryId: CreationOptional<string>;
-  googleId: CreationOptional<string>;
-  githubId: CreationOptional<string>;
+  cloudinaryId: CreationOptional<string | null>;
+  googleId: CreationOptional<string | null>;
+  githubId: CreationOptional<string | null>;
+  createdAt: CreationOptional<Date>;
+  updatedAt: CreationOptional<Date>;
 }
 
 const User = sequelize.define<UserModel>("User", {
@@ -33,7 +35,6 @@ const User = sequelize.define<UserModel>("User", {
   username: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true,
   },
   email: {
     type: DataTypes.STRING,
@@ -62,6 +63,14 @@ const User = sequelize.define<UserModel>("User", {
     type: DataTypes.STRING,
     allowNull: true,
     unique: true,
+  },
+  createdAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
+  },
+  updatedAt: {
+    type: DataTypes.DATE,
+    allowNull: false,
   },
 });
 

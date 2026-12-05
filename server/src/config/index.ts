@@ -1,53 +1,67 @@
 import dotenv from "dotenv";
-dotenv.config();
+import { z } from "zod";
 
-export const env = {
+dotenv.config({ quiet: true });
+
+// A duration jsonwebtoken understands, like "15m" or "7d"
+const duration = z
+  .templateLiteral([z.int(), z.enum(["s", "m", "h", "d"])], {
+    error: "Expected a duration like 15m or 7d",
+  })
+  .refine((value) => Number.parseInt(value) > 0, {
+    error: "Expected a positive duration like 15m or 7d",
+  });
+
+const required = z.string().nonempty();
+const httpUrl = z.url({ protocol: /^https?$/ });
+
+const envSchema = z.object({
   // Server
-  SERVER_PORT: Number(process.env.SERVER_PORT),
-  CLIENT_URL: process.env.CLIENT_URL as string,
-  NODE_ENV: process.env.NODE_ENV as string,
-  BASE_DOMAIN: process.env.BASE_DOMAIN as string,
+  NODE_ENV: z.enum(["development", "production", "test"]),
+  SERVER_PORT: z.coerce.number().int().positive(),
+  CLIENT_URL: httpUrl,
+  BASE_DOMAIN: required,
 
   // Database
-  DB_STRING: process.env.DB_STRING as string,
+  DB_STRING: z.url({ protocol: /^postgres(ql)?$/ }),
 
   // Gemini
-  GEMINI_API_KEY: process.env.GEMINI_API_KEY as string,
+  GEMINI_API_KEY: required,
+  CURRENT_MODEL: required,
 
   // Google
-  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID as string,
-  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET as string,
-  GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL as string,
-  CURRENT_MODEL: process.env.CURRENT_MODEL as string,
+  GOOGLE_CLIENT_ID: required,
+  GOOGLE_CLIENT_SECRET: required,
+  GOOGLE_CALLBACK_URL: httpUrl,
 
   // Github
-  GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID as string,
-  GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET as string,
-  GITHUB_CALLBACK_URL: process.env.GITHUB_CALLBACK_URL as string,
+  GITHUB_CLIENT_ID: required,
+  GITHUB_CLIENT_SECRET: required,
+  GITHUB_CALLBACK_URL: httpUrl,
 
   // Cloudinary
-  CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME as string,
-  CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY as string,
-  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET as string,
+  CLOUDINARY_CLOUD_NAME: required,
+  CLOUDINARY_API_KEY: required,
+  CLOUDINARY_API_SECRET: required,
 
-  // AVATAR
-  AVATAR_DICEBEAR_URL: process.env.AVATAR_DICEBEAR_URL as string,
-
-  // GUEST PROFILE
-  GUEST_ID: process.env.GUEST_ID as string,
+  // Avatar
+  AVATAR_DICEBEAR_URL: httpUrl,
 
   // JWT
-  JWT_ACCESS_TOKEN_SECRET: process.env.JWT_ACCESS_TOKEN_SECRET as string,
-  JWT_REFRESH_TOKEN_SECRET: process.env.JWT_REFRESH_TOKEN_SECRET as string,
-  JWT_ACCESS_TOKEN_EXPIRATION: process.env
-    .JWT_ACCESS_TOKEN_EXPIRATION as string,
-  JWT_REFRESH_TOKEN_EXPIRATION: process.env
-    .JWT_REFRESH_TOKEN_EXPIRATION as string,
-  JWT_REFRESH_TOKEN_MAX_AGE: Number(process.env.JWT_REFRESH_TOKEN_MAX_AGE),
-};
+  JWT_ACCESS_TOKEN_SECRET: z.string().min(32),
+  JWT_REFRESH_TOKEN_SECRET: z.string().min(32),
+  JWT_ACCESS_TOKEN_EXPIRATION: duration,
+  JWT_REFRESH_TOKEN_EXPIRATION: duration,
+  JWT_REFRESH_TOKEN_MAX_AGE: z.coerce.number().int().positive(),
+});
 
-for (const [key, value] of Object.entries(env)) {
-  if (!value) {
-    throw new Error(`Missing ${key} value from env file`);
-  }
+const result = envSchema.safeParse(process.env);
+
+if (!result.success) {
+  console.error(
+    `Invalid environment variables:\n${z.prettifyError(result.error)}`
+  );
+  process.exit(1);
 }
+
+export const env = result.data;

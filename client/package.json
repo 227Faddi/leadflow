@@ -1,16 +1,18 @@
 {
-  "name": "leadflowClient",
+  "name": "@leadflow/client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "tsc -b ../shared",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.1",
+    "@hookform/resolvers": "^7.0.10",
+    "@leadflow/shared": "*",
     "@tanstack/react-query": "^5.62.0",
     "@tanstack/react-table": "^8.20.5",
     "@tippyjs/react": "^4.2.6",
@@ -26,7 +28,7 @@
     "react-router-dom": "^7.0.1",
     "recharts": "^2.15.0",
     "sweetalert2": "^11.15.10",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.15.0",
@@ -45,7 +47,7 @@
     "globals": "^15.12.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
-    "typescript": "~5.6.2",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.15.0",
     "vite": "^6.0.1"
   }

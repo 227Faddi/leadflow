@@ -1,5 +1,5 @@
 import Tippy from "@tippyjs/react";
-import { ReactElement } from "react";
+import type { ReactElement } from "react";
 
 type Props = {
   children: ReactElement;
