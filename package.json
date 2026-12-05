@@ -1,6 +1,9 @@
 {
   "name": "leadflow",
   "private": true,
+  "engines": {
+    "node": ">=26"
+  },
   "workspaces": [
     "client",
     "server",
