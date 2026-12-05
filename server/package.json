@@ -9,6 +9,8 @@
     "start": "cross-env NODE_ENV=production node dist/server.js",
     "predev": "tsc -b ../shared",
     "dev": "cross-env NODE_ENV=development node --watch src/server.ts",
+    "predb:reset": "tsc -b ../shared",
+    "db:reset": "cross-env NODE_ENV=development node src/scripts/resetDb.ts",
     "format": "prettier --write .",
     "lint": "npx eslint ."
   },
