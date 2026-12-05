@@ -1,14 +1,14 @@
-import { ApiError, GoogleGenAI } from "@google/genai";
 import type { Request, Response } from "express";
 import sequelize from "../config/database.ts";
 import { env } from "../config/index.ts";
 import Lead from "../models/Lead.ts";
 import User from "../models/User.ts";
+import {
+  generateInsights,
+  generateLeadMessage,
+} from "../services/aiService.ts";
+import { BadRequestError, NotFoundError } from "../utils/errors.ts";
 import { getUserId } from "../utils/user.ts";
-import { AppError, BadRequestError, NotFoundError } from "../utils/errors.ts";
-
-const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
-const CURRENT_MODEL = env.CURRENT_MODEL;
 
 export default {
   getLeads: async (req: Request, res: Response) => {
@@ -63,7 +63,9 @@ export default {
 
   updateLeadStatus: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
+    const lead = await Lead.findOne({
+      where: { id: id, userId: getUserId(req) },
+    });
 
     if (!lead) {
       throw new NotFoundError("Lead not found");
@@ -74,7 +76,9 @@ export default {
 
   getLead: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
+    const lead = await Lead.findOne({
+      where: { id: id, userId: getUserId(req) },
+    });
     if (!lead) {
       throw new NotFoundError("Lead not found");
     }
@@ -113,7 +117,9 @@ export default {
 
   updateLead: async (req: Request, res: Response) => {
     const id = req.params.id;
-    const lead = await Lead.findOne({ where: { id: id, userId: getUserId(req) } });
+    const lead = await Lead.findOne({
+      where: { id: id, userId: getUserId(req) },
+    });
     if (!lead) {
       throw new NotFoundError("Lead not found");
     }
@@ -137,44 +143,8 @@ export default {
       throw new NotFoundError("Lead not found");
     }
 
-    const prompt = `
-      Write a short, friendly sales email for ${lead.name} in the ${lead.industry} industry located in ${lead.location}. Follow this structure:  
-      1. **Structure Flow**:  
-      - Subject line: Mention ${lead.industry} and ${lead.location} (e.g., "Boost Your [Industry] Success in [City]").  
-      - Opening: Greet ${lead.name}, introduce [Your Company], and mention how you help ${lead.industry} businesses (include [service details]).  
-      - Hook: Reference ${lead.location}’s ${lead.industry} scene and hint at a result like [insert result].  
-      - CTA: Ask to schedule a call.  
-      - Sign-off: Close with "[Your Full Name]".  
-      2. **Rules**:  
-      - Keep [bracketed placeholders] for user inputs.  
-      - Stay under 100 words.
-    `;
-
-    try {
-      const response = await ai.models.generateContent({
-        model: CURRENT_MODEL,
-        contents: prompt,
-      });
-      res.status(200).send({ message: response.text });
-    } catch (error) {
-      if (error instanceof ApiError) {
-        console.error("Gemini API Error:", error.status, error.message);
-        if (error.status === 429) {
-          throw new AppError(
-            "AI service rate limit exceeded. Please try again later.",
-            429
-          );
-        }
-        if (error.status === 503) {
-          throw new AppError(
-            "AI service is currently overloaded. Please try again later.",
-            503
-          );
-        }
-      }
-      console.error("Unexpected error generating message:", error);
-      throw new AppError("Failed to generate message.");
-    }
+    const message = await generateLeadMessage(lead);
+    res.status(200).send({ message });
   },
 
   getInsights: async (req: Request, res: Response) => {
@@ -200,40 +170,7 @@ export default {
       raw: true,
     });
 
-    const prompt = `
-      Analyze the following lead analytics data and provide a summary of key trends and insights. 
-      Focus on identifying lead distribution patterns across industries and statuses, as well as suggesting opportunities for improvement. 
-      Please provide a concise 3-4 sentence summary highlighting important findings.
-      **Strictly stay under 100 words.**
-      **Data**: 
-      - Industries: ${JSON.stringify(industries)} 
-      - Statuses: ${JSON.stringify(statuses)}
-    `;
-
-    try {
-      const response = await ai.models.generateContent({
-        model: CURRENT_MODEL,
-        contents: prompt,
-      });
-      res.status(200).send({ message: response.text });
-    } catch (error) {
-      if (error instanceof ApiError) {
-        console.error("Gemini API Error:", error.status, error.message);
-        if (error.status === 429) {
-          throw new AppError(
-            "AI service rate limit exceeded. Please try again later.",
-            429
-          );
-        }
-        if (error.status === 503) {
-          throw new AppError(
-            "AI service is currently overloaded. Please try again later.",
-            503
-          );
-        }
-      }
-      console.error("Unexpected error generating insights:", error);
-      throw new AppError("Failed to generate insights.");
-    }
+    const message = await generateInsights({ industries, statuses });
+    res.status(200).send({ message });
   },
 };
