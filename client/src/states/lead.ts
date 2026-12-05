@@ -14,6 +14,7 @@ import {
   updateStatus,
 } from "../api/lead";
 import type { IndustryChart, Lead, StatusChart } from "../types";
+import { useIsGuest } from "./user";
 
 export const leadKeys = {
   all: ["leads"] as const,
@@ -53,6 +54,7 @@ export const useGetLead = (id: Lead["id"]) => {
 };
 
 export const useAddLead = () => {
+  const isGuest = useIsGuest();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
@@ -63,13 +65,14 @@ export const useAddLead = () => {
       queryClient.invalidateQueries({ queryKey: leadKeys.all });
       navigate("/dashboard");
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;
 };
 
 export const useDeleteLead = () => {
+  const isGuest = useIsGuest();
   const queryClient = useQueryClient();
 
   const { mutateAsync } = useMutation({
@@ -78,13 +81,14 @@ export const useDeleteLead = () => {
       toast.success("Lead deleted successfully.");
       queryClient.invalidateQueries({ queryKey: leadKeys.all });
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;
 };
 
 export const useDeleteAllLeads = () => {
+  const isGuest = useIsGuest();
   const queryClient = useQueryClient();
 
   const { mutateAsync } = useMutation({
@@ -93,13 +97,14 @@ export const useDeleteAllLeads = () => {
       toast.success("Leads deleted successfully.");
       queryClient.invalidateQueries({ queryKey: leadKeys.all });
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;
 };
 
 export const useEditLead = (id: Lead["id"]) => {
+  const isGuest = useIsGuest();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -111,7 +116,7 @@ export const useEditLead = (id: Lead["id"]) => {
       queryClient.invalidateQueries({ queryKey: leadKeys.all });
       navigate("/dashboard");
     },
-    onError: (err) => handleError(err),
+    onError: (err) => handleError(err, { isGuest }),
   });
 
   return mutateAsync;

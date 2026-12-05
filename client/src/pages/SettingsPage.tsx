@@ -1,11 +1,10 @@
-import { GUEST_USER_ID } from "@leadflow/shared";
 import { motion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import ChangePassForm from "../components/forms/ChangePassForm";
 import EditProfileForm from "../components/forms/EditProfileForm";
 import ConfirmWithTextModal from "../components/modals/ConfirmWithTextModal";
 import { useDeleteAllLeads } from "../states/lead";
-import { useDeleteUser, useUser } from "../states/user";
+import { useDeleteUser, useIsGuest } from "../states/user";
 
 const SettingsPage = () => {
   const deleteUser = useDeleteUser();
@@ -17,9 +16,7 @@ const SettingsPage = () => {
   const isEditProfile = params.has("edit-profile");
   const isChangePassword = params.has("change-password");
 
-  const { user } = useUser();
-
-  const isGuest = user?.id === GUEST_USER_ID;
+  const isGuest = useIsGuest();
 
   return (
     <div className="h-full container px-6 py-8 mx-auto">
