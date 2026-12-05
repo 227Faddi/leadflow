@@ -1,10 +1,10 @@
-import type {
-  CreateLeadInput,
-  Status,
-  UpdateLeadInput,
+import {
+  type CreateLeadInput,
+  GUEST_USER_ID,
+  type Status,
+  type UpdateLeadInput,
 } from "@leadflow/shared";
 import sequelize from "../config/database.ts";
-import { env } from "../config/index.ts";
 import Lead from "../models/Lead.ts";
 import { ForbiddenError, NotFoundError } from "../utils/errors.ts";
 import { generateInsights, generateLeadMessage } from "./aiService.ts";
@@ -55,7 +55,7 @@ export const deleteLead = (userId: string, id: string) =>
   Lead.destroy({ where: { id, userId } });
 
 export const deleteAllLeads = async (userId: string) => {
-  if (userId === env.GUEST_ID) {
+  if (userId === GUEST_USER_ID) {
     throw new ForbiddenError(
       "Sorry you can not delete this profile, create a new one instead"
     );

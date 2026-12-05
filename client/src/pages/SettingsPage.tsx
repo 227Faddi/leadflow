@@ -1,3 +1,4 @@
+import { GUEST_USER_ID } from "@leadflow/shared";
 import { motion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import ChangePassForm from "../components/forms/ChangePassForm";
@@ -18,10 +19,7 @@ const SettingsPage = () => {
 
   const { user } = useUser();
 
-  let isGuest = false;
-  if (user?.id === import.meta.env.VITE_GUEST_ID) {
-    isGuest = true;
-  }
+  const isGuest = user?.id === GUEST_USER_ID;
 
   return (
     <div className="h-full container px-6 py-8 mx-auto">

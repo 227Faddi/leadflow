@@ -47,9 +47,6 @@ const envSchema = z.object({
   // Avatar
   AVATAR_DICEBEAR_URL: httpUrl,
 
-  // Guest profile
-  GUEST_ID: z.uuid(),
-
   // JWT
   JWT_ACCESS_TOKEN_SECRET: z.string().min(32),
   JWT_REFRESH_TOKEN_SECRET: z.string().min(32),

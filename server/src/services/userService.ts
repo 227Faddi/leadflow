@@ -1,7 +1,10 @@
-import type { ChangePasswordInput, UpdateUserInput } from "@leadflow/shared";
+import {
+  type ChangePasswordInput,
+  GUEST_USER_ID,
+  type UpdateUserInput,
+} from "@leadflow/shared";
 import bcrypt from "bcrypt";
 import type { FindOptions } from "sequelize";
-import { env } from "../config/index.ts";
 import User, { type UserModel } from "../models/User.ts";
 import {
   BadRequestError,
@@ -25,7 +28,7 @@ const findUser = async (
 
 // The guest account is shared by every visitor, so it can't be changed
 const assertNotGuest = (user: UserModel, message: string) => {
-  if (user.id === env.GUEST_ID) {
+  if (user.id === GUEST_USER_ID) {
     throw new ForbiddenError(message);
   }
 };

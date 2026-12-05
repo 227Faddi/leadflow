@@ -1,5 +1,6 @@
 import {
   emailTakenMessages,
+  GUEST_USER_ID,
   type LoginInput,
   type SignupInput,
 } from "@leadflow/shared";
@@ -19,7 +20,7 @@ import { signAccessToken, verifyRefreshToken } from "./tokenService.ts";
 // Returns the id of the user the credentials belong to.
 export const login = async ({ email, password }: LoginInput) => {
   const user = await User.findOne({ where: { email } });
-  if (user?.id === env.GUEST_ID) {
+  if (user?.id === GUEST_USER_ID) {
     return user.id;
   }
   if (
