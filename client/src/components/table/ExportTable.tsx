@@ -1,7 +1,7 @@
-import { Row, Table } from "@tanstack/react-table";
+import type { Row, Table } from "@tanstack/react-table";
 import { download, generateCsv, mkConfig } from "export-to-csv";
 import { LuDownload } from "react-icons/lu";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 
 type Props = {
   table: Table<Lead>;

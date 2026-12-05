@@ -1,8 +1,8 @@
-import { CellContext } from "@tanstack/react-table";
+import type { CellContext } from "@tanstack/react-table";
 import { LuSquarePen, LuTrash2 } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import { useDeleteLead } from "../../states/lead";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 import ConfirmModal from "../modals/ConfirmModal";
 import MessageModal from "../modals/MessageModal";
 import ToolTip from "../ui/ToolTip";

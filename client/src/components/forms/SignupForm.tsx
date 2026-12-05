@@ -1,11 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { Link } from "react-router-dom";
 import { useSignup } from "../../states/auth";
-import { SignupFormData } from "../../types";
+import type { SignupFormData } from "../../types";
 import { signupFormSchema } from "../../utils/formValidation";
 import { SocialButton } from "../ui/Button";
 

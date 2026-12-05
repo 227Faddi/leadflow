@@ -1,4 +1,5 @@
-import { createContext, ReactElement, useEffect, useState } from "react";
+import type { ReactElement } from "react";
+import { createContext, useEffect, useState } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 
 type DarkModeContextType = {

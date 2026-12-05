@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
-import { Request, Response } from "express";
-import jwt, { SignOptions } from "jsonwebtoken";
+import type { Request, Response } from "express";
+import type { SignOptions } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { env } from "../config/index.js";
 import cloudinary from "../middleware/cloudinary.js";
 import User from "../models/User.js";

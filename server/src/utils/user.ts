@@ -1,4 +1,4 @@
-import { Request } from "express";
+import type { Request } from "express";
 import type { InferAttributes } from "sequelize";
 import type { UserModel } from "../models/User.js";
 import { UnauthorizedError } from "./errors.js";

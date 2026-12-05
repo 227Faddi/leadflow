@@ -1,5 +1,5 @@
 import type { ChangePasswordInput } from "@leadflow/shared";
-import { User } from "../types";
+import type { User } from "../types";
 import { axiosInstance } from "./axios";
 
 export const getUser = async (): Promise<User> => {

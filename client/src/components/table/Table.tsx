@@ -13,7 +13,7 @@ import { HiArrowNarrowDown, HiArrowNarrowUp } from "react-icons/hi";
 import { PiArrowsDownUpBold } from "react-icons/pi";
 import { Link } from "react-router-dom";
 import useLocalStorage from "../../hooks/useLocalStorage";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 import Columns from "./Columns";
 import ExportTable from "./ExportTable";
 import FilterBar from "./FilterBar";

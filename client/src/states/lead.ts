@@ -13,7 +13,7 @@ import {
   getStatusCount,
   updateStatus,
 } from "../api/lead";
-import { IndustryChart, Lead, StatusChart } from "../types";
+import type { IndustryChart, Lead, StatusChart } from "../types";
 
 export const leadKeys = {
   all: ["leads"] as const,

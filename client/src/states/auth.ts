@@ -9,7 +9,7 @@ import {
 } from "../api/auth";
 import { updateAxiosHeader } from "../api/axios";
 import handleError from "../api/handleError";
-import { Token } from "../types";
+import type { Token } from "../types";
 
 export const authKeys = {
   token: ["token"] as const,

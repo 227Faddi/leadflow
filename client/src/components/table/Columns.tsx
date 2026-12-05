@@ -1,6 +1,6 @@
 import { statuses } from "@leadflow/shared";
 import { createColumnHelper } from "@tanstack/react-table";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 import { firstLetterUpperCase } from "../../utils";
 import Actions from "./Actions";
 import UpdateRow from "./UpdateRow";

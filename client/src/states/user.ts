@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import handleError from "../api/handleError";
 import { changePassword, deleteUser, editProfile, getUser } from "../api/user";
-import { User } from "../types";
+import type { User } from "../types";
 import { useToken } from "./auth";
 
 export const userKeys = {

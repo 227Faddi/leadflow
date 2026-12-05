@@ -1,5 +1,5 @@
 import { ApiError, GoogleGenAI } from "@google/genai";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import sequelize from "../config/database.js";
 import { env } from "../config/index.js";
 import Lead from "../models/Lead.js";

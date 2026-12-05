@@ -5,11 +5,12 @@ import {
   industries,
 } from "@leadflow/shared";
 import { motion } from "motion/react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { LuChevronsUpDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import { useEditLead } from "../../states/lead";
-import { Lead } from "../../types";
+import type { Lead } from "../../types";
 import { firstLetterUpperCase } from "../../utils";
 
 type Props = {

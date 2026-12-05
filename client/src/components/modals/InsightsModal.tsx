@@ -1,6 +1,6 @@
 import Swal from "sweetalert2";
 import { axiosInstance } from "../../api/axios";
-import { AxiosError } from "axios";
+import type { AxiosError } from "axios";
 
 const InsightsModal = () => {
   const handleInsight = async () => {

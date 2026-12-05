@@ -1,6 +1,6 @@
 import { axiosInstance, axiosRefresh } from "../api/axios";
 import type { LoginInput } from "@leadflow/shared";
-import { Token } from "../types";
+import type { Token } from "../types";
 
 // Default axios instance to handle refresh interceptor
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -1,6 +1,6 @@
 import type { CreateLeadInput, Status } from "@leadflow/shared";
-import { z } from "zod";
-import {
+import type { z } from "zod";
+import type {
   editProfileFormSchema,
   signupFormSchema,
 } from "../utils/formValidation";

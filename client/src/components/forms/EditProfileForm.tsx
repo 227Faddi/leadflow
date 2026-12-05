@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { useEditProfile, useUser } from "../../states/user";
-import { EditProfile } from "../../types";
+import type { EditProfile } from "../../types";
 import { editProfileFormSchema } from "../../utils/formValidation";
 
 const EditProfileForm = () => {

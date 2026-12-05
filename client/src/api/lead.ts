@@ -1,6 +1,6 @@
 import { axiosInstance } from "../api/axios";
 import type { CreateLeadInput, UpdateLeadInput } from "@leadflow/shared";
-import { IndustryChart, Lead, StatusChart } from "../types";
+import type { IndustryChart, Lead, StatusChart } from "../types";
 
 export const fetchLeads = async (): Promise<Lead[]> => {
   const { data } = await axiosInstance.get(`/api/leads`);

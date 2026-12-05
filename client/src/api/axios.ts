@@ -1,6 +1,6 @@
 import axios from "axios";
 import createAuthRefreshInterceptor from "axios-auth-refresh";
-import { Token } from "../types";
+import type { Token } from "../types";
 import { getRefreshToken } from "./auth";
 const serverURL = import.meta.env.VITE_SERVER_URL;
 

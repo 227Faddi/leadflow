@@ -5,7 +5,8 @@ import {
   industries,
 } from "@leadflow/shared";
 import { motion } from "motion/react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { LuChevronsUpDown } from "react-icons/lu";
 import { Link } from "react-router-dom";
 import { useAddLead } from "../../states/lead";

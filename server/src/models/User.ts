@@ -1,9 +1,10 @@
-import {
+import type {
   CreationOptional,
-  DataTypes,
   InferAttributes,
   InferCreationAttributes,
-  Model,
+  Model} from "sequelize";
+import {
+  DataTypes
 } from "sequelize";
 import sequelize from "../config/database.js";
 import Lead from "./Lead.js";

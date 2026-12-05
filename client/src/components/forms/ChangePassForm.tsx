@@ -4,7 +4,8 @@ import {
   changePasswordSchema,
 } from "@leadflow/shared";
 import { motion } from "motion/react";
-import { SubmitHandler, useForm } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { useChangePassword } from "../../states/user";
 

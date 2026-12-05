@@ -1,5 +1,5 @@
-import { CookieOptions } from "express";
-import { JwtPayload } from "jsonwebtoken";
+import type { CookieOptions } from "express";
+import type { JwtPayload } from "jsonwebtoken";
 import { env } from "../config/index.js";
 
 interface TokenPayload extends JwtPayload {

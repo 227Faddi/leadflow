@@ -1,14 +1,15 @@
 import { type Industry, type Status, statuses } from '@leadflow/shared';
-import {
+import type {
   CreationOptional,
-  DataTypes,
   InferAttributes,
   InferCreationAttributes,
-  Model,
+  Model} from 'sequelize';
+import {
+  DataTypes
 } from 'sequelize';
 import sequelize from '../config/database.js';
 
-import { UserModel } from './User.js';
+import type { UserModel } from './User.js';
 
 export interface LeadModel
   extends Model<

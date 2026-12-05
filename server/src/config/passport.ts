@@ -1,5 +1,6 @@
-import { PassportStatic } from "passport";
-import { Strategy as GitHubStrategy, Profile } from "passport-github2";
+import type { PassportStatic } from "passport";
+import type { Profile } from "passport-github2";
+import { Strategy as GitHubStrategy } from "passport-github2";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import User from "../models/User.js";
 import { env } from "./index.js";
